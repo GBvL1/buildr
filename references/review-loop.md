@@ -16,7 +16,8 @@ Run after the build, before saying done. Rounds come from the effort dial (`refe
    - Let entrance animations finish before capturing or measuring (or emulate reduced motion), else contrast reads false.
 2b. **Measure.**
    - Web (incl. Tauri/Electron dev server): at each captured width, inject `scripts/checks.js` (path relative to the buildr skill folder) into the page with the browser's JavaScript tool: read the file, then evaluate `<file contents>; buildrChecks()`. It returns JSON `{contrast[], targets[], overflow[], names[]}`. Every finding is `major` in the rubric.
-   - No browser JS tool: add `<script src=checks.js>` to a temporary copy, write `buildrChecks()` into the DOM and use headless Chrome `--dump-dom`.
+   - Local HTML file (no browser tool needed): `sh <skill>/scripts/check-page.sh <file.html>` screenshots and measures at 1440 and 390.
+   - Dev server without a browser JS tool: add `<script src=checks.js>` to a temporary copy, write `buildrChecks()` into the DOM and use headless Chrome `--dump-dom`.
    - TUI: skip colour contrast when the terminal owns the colours.
    - Native: check token colour pairs from DESIGN.md with `node <skill>/scripts/checks.js contrast <fg> <bg>`, and check target sizes against the platform minimum (44pt iOS, 48dp Android, 24px web/desktop) by reading the layout code.
    - Max effort, extra: Lighthouse accessibility audit via the Chrome DevTools MCP if connected (`mcp__chrome-devtools__*`); else axe-core if already in the project's `node_modules` (inject `node_modules/axe-core/axe.min.js`, run `axe.run()`); else one line suggesting Chrome DevTools MCP (see catalog). Never download anything unasked.

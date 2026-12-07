@@ -2,6 +2,22 @@
 
 Describe the screen or website you want. buildr helps you make it, checks it and fixes what it finds.
 
+## Install
+
+You need [Claude Code](https://claude.com/claude-code). Chrome or Chromium lets buildr check its own pages.
+
+```bash
+git clone https://github.com/GBvL1/buildr.git ~/.claude/skills/buildr
+```
+
+Update later with:
+
+```bash
+git -C ~/.claude/skills/buildr pull
+```
+
+It works on its own. Other design skills you have installed are used when they help.
+
 ## Start
 
 Type this in Claude Code and answer the questions:
@@ -44,3 +60,7 @@ Not sure you're ready? Type `/buildr setup`.
 - Check made-up text and numbers before you publish.
 
 Modes, flags, checks and tests: [docs/DETAILS.md](docs/DETAILS.md).
+
+## Price
+
+Free. Use it, change it, share it ([MIT license](LICENSE)). Paying is never required.

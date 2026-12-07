@@ -16,6 +16,22 @@ Ponytail rules apply the whole way: reuse what the project has before adding, th
 
 `references/control.md` when the user wants to steer: skip or swap steps, run one step only ("just check it"), **plan only** (`--plan`: change nothing), or save preferences.
 
+## Small jobs (light path)
+
+The request calls itself small ("very simple", "quick", "small", "just a…") or only tweaks something existing (spacing, a colour, a label), it has no mode or dial flag, and it is not an audit: **this section is the whole run**. Load no references.
+
+1. Say one plan line before editing: `Small job: build → check on desktop and phone. Say "full" for the whole process.`
+2. No questions unless you cannot build without the answer. No directions, no new DESIGN.md (follow one that exists, and `CLAUDE.md`).
+3. Build, with at most one design skill and only if it will change the result.
+4. **Always check.** A local HTML file: `sh <this skill's folder>/scripts/check-page.sh <file.html>`, then open both screenshots and fix what it or you find. Anything else: run it and look. Could not check → say so.
+5. Reply: what changed, how to open it, what is made up, what was not checked.
+
+## Two stops you never skip (full runs)
+
+A full run is anything that is not the light path or an audit. With or without a person watching:
+1. **Before the first edit**: read `references/guide.md` and write the plan line to the user.
+2. **Before saying done**: read `references/review-loop.md` and `references/states.md` and follow them.
+
 ## Arguments
 
 Plain sentences are enough; everything below is optional.
