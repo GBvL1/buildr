@@ -1,0 +1,6 @@
+{
+  "name": "buildr",
+  "description": "The buildr design and build skill.",
+  "owner": { "name": "GBvL1" },
+  "plugins": [{ "name": "buildr", "source": "./" }]
+}

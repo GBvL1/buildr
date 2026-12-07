@@ -4,17 +4,14 @@ Describe the screen or website you want. buildr helps you make it, checks it and
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code). Chrome or Chromium lets buildr check its own pages.
+You need [Claude Code](https://claude.com/claude-code). Chrome or Chromium lets buildr check its own pages. Type these in Claude Code:
 
-```bash
-git clone https://github.com/GBvL1/buildr.git ~/.claude/skills/buildr
+```
+/plugin marketplace add GBvL1/buildr
+/plugin install buildr@buildr
 ```
 
-Update later with:
-
-```bash
-git -C ~/.claude/skills/buildr pull
-```
+The command is then `/buildr:buildr`. Examples below say `/buildr` for short; saying what you want in plain words also works.
 
 It works on its own. Other design skills you have installed are used when they help.
 

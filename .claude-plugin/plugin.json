@@ -1,0 +1,9 @@
+{
+  "name": "buildr",
+  "version": "1.0.0",
+  "description": "Design and build interfaces: plans your design skills, builds, then checks and fixes its own work.",
+  "author": { "name": "GBvL1" },
+  "homepage": "https://github.com/GBvL1/buildr",
+  "repository": "https://github.com/GBvL1/buildr",
+  "license": "MIT"
+}
