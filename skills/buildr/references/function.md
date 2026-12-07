@@ -27,6 +27,30 @@ Default: on the device, no account, no server.
 - A real backend (accounts, sharing, many devices, payments) only when the request needs it: say what it adds and ask. Hands-off: build it local and say what a backend would add.
 - Never put keys or secrets in the page.
 
-## 4. Prove it
+## 4. Photos
 
-After building, use it like a person would, at least once: add an item, edit it, remove it, filter, reload, check it is still there. Web: `scripts/check-page.sh` clicks every button and reports **errors** and **dead controls**; fix both (a deliberately inert control is a bug too). Say in the reply what you tried and what you did not.
+When the items are physical things (clothes, plants, books, recipes), let people add their own photo:
+- A file field `accept="image/*"` (phones offer the camera). Optional, never required.
+- Shrink in the browser to at most 800px, JPEG ~0.8, before saving.
+- Store photos in **IndexedDB** (localStorage is too small), keyed by item id; delete with the item; include them in export and import as data URLs.
+- No photo → a drawn placeholder (colour swatch or initial), same size. `alt` is the item's name.
+- Samples use placeholders. Never stock or web images unless asked.
+
+## 5. Test hooks
+
+Mark these so the use test can drive the page (web only):
+
+| Attribute | On |
+|---|---|
+| `data-buildr="add"` | the control that opens the add form (omit if the form is always visible) |
+| `data-buildr="form"` | the add/edit `<form>` |
+| `data-buildr="name"` | the main text input in it |
+| `data-buildr="photo"` | the file input, if any |
+| `data-buildr="save"` | its submit button |
+| `data-buildr="item"` | each item's container, which shows the name (and the photo as an `<img>`) |
+| `data-buildr="edit"` / `"remove"` | the controls inside an item |
+| `data-buildr="confirm"` | the yes button of your own confirm dialog (`window.confirm` is answered automatically) |
+
+## 6. Prove it
+
+Web: `scripts/check-page.sh` clicks every button (**errors**, **dead controls**) and runs the **use test**: add → reload → edit → remove → reload. Fix every failure; "not tested" means the hooks above are missing, so add them. Elsewhere, or for what the test does not cover (filters, charts), try it yourself. Say in the reply what was tried and what was not.

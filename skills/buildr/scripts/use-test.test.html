@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>use-test fixture</title>
+<!-- node use-test.mjs use-test.test.html          -> every step passes
+     node use-test.mjs 'use-test.test.html?broken' -> fails at reload-after-add (nothing is saved) -->
+<button data-buildr="add">Add item</button>
+<form data-buildr="form" hidden>
+  <label>Name <input data-buildr="name" required></label>
+  <label>Kind <select required><option value="">Choose</option><option>Shirt</option></select></label>
+  <label>Count <input type="number" required></label>
+  <label>Photo <input type="file" accept="image/*" data-buildr="photo"></label>
+  <button data-buildr="save">Save</button>
+</form>
+<ul></ul>
+<dialog>
+  <form method="dialog"><p>Remove this item?</p><button value="no">Keep</button> <button value="yes" data-buildr="confirm">Remove</button></form>
+</dialog>
+<script>
+const broken = location.search === '?broken';
+const KEY = 'use-test-fixture:v1';
+const $ = (s) => document.querySelector(s);
+const form = $('[data-buildr=form]'), [name, kind, count, file] = form.elements;
+let items = JSON.parse(localStorage.getItem(KEY) || '[]'), editing = null;
+const save = () => { if (!broken) localStorage.setItem(KEY, JSON.stringify(items)); };
+
+const db = new Promise((res, rej) => {
+  const r = indexedDB.open(KEY);
+  r.onupgradeneeded = () => r.result.createObjectStore('photos');
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+});
+const photos = async (mode, op) => {
+  const tx = (await db).transaction('photos', mode), r = op(tx.objectStore('photos'));
+  return new Promise((res, rej) => { tx.oncomplete = () => res(r.result); tx.onerror = () => rej(tx.error); });
+};
+const shrink = async (f) => {
+  const img = await createImageBitmap(f), k = Math.min(1, 800 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = img.width * k; c.height = img.height * k;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.8));
+};
+
+function render() {
+  $('ul').replaceChildren(...items.map((it) => {
+    const li = document.createElement('li');
+    li.dataset.buildr = 'item';
+    li.append(it.name + ' ');
+    photos('readonly', (s) => s.get(it.id)).then((blob) => {
+      if (!blob) return;
+      const img = new Image(40, 40);
+      img.alt = it.name; img.src = URL.createObjectURL(blob);
+      li.prepend(img);
+    });
+    for (const [hook, label, act] of [['edit', 'Edit', () => open(it)], ['remove', 'Remove', () => ask(it)]]) {
+      const b = document.createElement('button');
+      b.dataset.buildr = hook; b.textContent = label; b.onclick = act;
+      li.append(b);
+    }
+    return li;
+  }));
+}
+function open(it) {
+  form.reset();
+  editing = it || null;
+  if (it) { name.value = it.name; kind.value = it.kind; count.value = it.count; }
+  form.hidden = false;
+  name.focus();
+}
+function ask(it) {
+  const d = $('dialog');
+  d.returnValue = '';
+  d.onclose = async () => {
+    if (d.returnValue !== 'yes') return;
+    items = items.filter((x) => x !== it);
+    save();
+    await photos('readwrite', (s) => s.delete(it.id));
+    render();
+  };
+  d.showModal();
+}
+$('[data-buildr=add]').onclick = () => open();
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const it = editing || { id: crypto.randomUUID() };
+  Object.assign(it, { name: name.value, kind: kind.value, count: count.value });
+  if (file.files[0]) { const blob = await shrink(file.files[0]); await photos('readwrite', (s) => s.put(blob, it.id)); }
+  if (!editing) items.push(it);
+  save();
+  form.hidden = true;
+  render();
+};
+render();
+</script>
+</html>

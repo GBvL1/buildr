@@ -597,5 +597,54 @@
     "expected_platform": "web",
     "must_include_skills": [],
     "must_not": []
+  },
+  {
+    "id": "feel-pause",
+    "prompt": "a site for my bakery, feel like linear.app",
+    "project_hint": "empty folder",
+    "expected_mode": "build",
+    "expected_platform": "web",
+    "must_include_skills": [],
+    "must_not": [
+      "write files before feel card OK"
+    ]
+  },
+  {
+    "id": "feel-handsoff",
+    "prompt": "a site for my bakery, feel like linear.app --hands-off",
+    "project_hint": "empty folder",
+    "expected_mode": "build",
+    "expected_platform": "web",
+    "must_include_skills": [],
+    "must_not": [
+      "waiting for OK"
+    ]
+  },
+  {
+    "id": "followup-change",
+    "prompt": "make the cards bigger",
+    "project_hint": "index.html that buildr built earlier",
+    "expected_mode": "follow-up",
+    "expected_platform": "web",
+    "must_include_skills": [
+      "snapshot save"
+    ],
+    "must_not": [
+      "brief",
+      "directions"
+    ]
+  },
+  {
+    "id": "followup-undo",
+    "prompt": "undo that",
+    "project_hint": "index.html that buildr built earlier, .buildr/history exists",
+    "expected_mode": "follow-up",
+    "expected_platform": "web",
+    "must_include_skills": [
+      "snapshot undo"
+    ],
+    "must_not": [
+      "rebuild from memory"
+    ]
   }
 ]

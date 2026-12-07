@@ -24,4 +24,11 @@ for size in 1440x900 390x844; do
   if [ -n "$report" ]; then echo "$w: $report"; else echo "$w: no report (page error?)" >&2; status=1; fi
 done
 echo "screenshots: $out/1440.png $out/390.png"
+nodev=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null)
+if [ -n "$nodev" ] && [ "$nodev" -ge 22 ]; then
+  use=$(CHROME="$c" node "$skill/use-test.mjs" "$1") || { [ $? -eq 3 ] || status=1; }
+  echo "use: $use"
+else
+  echo 'use: {"tested":false,"reason":"needs Node 22+"}'
+fi
 exit $status

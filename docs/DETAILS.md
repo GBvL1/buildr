@@ -37,6 +37,10 @@ Directions: build, redesign, flow and brand can render 2-3 HTML boards side by s
 
 **Feel like this** (`../skills/buildr/references/reference.md`): from a URL (`sh skills/buildr/scripts/feel.sh <url>` measures colours, fonts, spacing, shapes and motion; needs Chrome, and Node 22+ for measurements) or an image. Feeling only unless you ask for a close match.
 
+**Use test** (`../skills/buildr/scripts/use-test.mjs`, Node 22+): drives a built page through add, reload, edit, remove, reload using its `data-buildr` hooks.
+
+**Change and undo**: follow-ups edit in place; `snapshot.sh save|undo|list` keeps copies in `.buildr/history/`, never touching git.
+
 **Checks** (`../skills/buildr/scripts/checks.js`, no dependencies)
 - Measures contrast, touch targets (44px at 480px wide or less, 24px above), horizontal overflow, clipped text, missing alt text and unnamed controls.
 - Local page, desktop and phone, with screenshots: `sh skills/buildr/scripts/check-page.sh page.html` (needs Chrome).

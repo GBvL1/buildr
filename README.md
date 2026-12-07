@@ -2,6 +2,17 @@
 
 Describe the screen or website you want. buildr helps you make it, checks it and fixes what it finds.
 
+## See it work
+
+![buildr shows a feel card, builds the page, then makes the cards bigger](docs/demo/demo.gif)
+
+1. Ask for what you want, with something you like: "…make it feel like linear.app".
+2. buildr shows a **feel card** and waits. Say OK, or "warmer", "calmer", "closer".
+3. It builds a working page and tests it: add, edit, remove, reload.
+4. Change it in plain words ("make the cards bigger"). "Undo that" puts it back.
+
+Stills from that run: [feel card](docs/demo/0-feel-card.png) · [built](docs/demo/1-built.png) · [bigger cards](docs/demo/2-bigger.png).
+
 ## Install
 
 You need [Claude Code](https://claude.com/claude-code). Chrome or Chromium lets buildr check its own pages. Type these in Claude Code:
@@ -31,7 +42,7 @@ Or just say what you want:
 /buildr is anything wrong with my sign-up page?
 ```
 
-What it builds works: you can add, change and remove things, and they are still there after a reload.
+What it builds works: you can add, change and remove things, with your own photos where it makes sense, and they are still there after a reload.
 
 Point it at something you like and it takes the feeling, not a copy:
 
@@ -72,6 +83,7 @@ Modes, flags, checks and tests: [docs/DETAILS.md](docs/DETAILS.md).
 - buildr is a set of instructions for Claude plus a few small checking and measuring scripts. It has no server, account or tracking, and collects no data.
 - The page checker opens your local HTML file in headless Chrome and clicks its buttons to find broken ones. It saves screenshots in a `.buildr/` folder and removes its temporary files. If your page loads things from the internet, Chrome loads them.
 - When you point it at a website to take the feel from, Chrome visits that site and measures its colours, fonts and spacing.
+- Before changing existing files it keeps a copy in `.buildr/history/`, so "undo" works.
 - It writes your project files, including `DESIGN.md`.
 - It uses design skills and connectors you already have. A component search, such as 21st.dev, sends the search words to that service.
 - It never installs anything without asking.

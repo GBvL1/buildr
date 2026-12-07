@@ -24,21 +24,38 @@ Before any tool call that creates or changes a file, your first text to the user
 
 Details: `references/guide.md`. A run with no plan line before its first edit has gone wrong: stop and write it.
 
+## Reference: show the feel, then stop
+
+The request points at something to resemble (URL, screenshot, "like X") → this comes before any build, small jobs included. Capture it (`references/reference.md`), then reply with the plan line and the **feel card**, ending: `OK to build? Or say what to change: warmer, calmer, denser, closer…` and **end your turn there**. Write no project file in that turn. When they answer, adjust the card and build **as a normal run**: read `references/function.md` first (working, photos, test hooks) and finish with the check (light path step 4). Then go through the card's `Leaving behind:` list **one item at a time against your screenshot**; any of them present → rebuild that part, and say in the reply "Left behind, checked: …".
+Skip the stop only when they said "just do it" or similar, or `--hands-off`: show the card and carry on.
+
+## Changing something already built (follow-ups)
+
+"Make the cards bigger", "add a notes field", "undo that": no brief, directions or skill plan, and no full run.
+1. One line saying what you will change.
+2. **Before editing**: `sh <this skill's folder>/scripts/snapshot.sh save <every file you will touch or create>` from the project folder.
+3. Change only what was asked; keep the look (DESIGN.md, feel card) and the saved data's shape, or migrate it.
+4. Check as in the light path, step 4.
+5. Reply: what changed; `Say "undo" to put it back.`
+
+**"Undo" / "go back"**: `snapshot.sh undo` (repeat to go further back), say which files came back, and that data saved in the browser is not rewound. Nothing to undo → say so; never rebuild from memory.
+A follow-up that is really a new screen or a redesign is a normal run.
+
 ## Small jobs (light path)
 
 The request calls itself small ("very simple", "quick", "small", "just a…") or only tweaks something existing (spacing, a colour, a label), it has no mode or dial flag, and it is not an audit: **this section is the whole run**. Load only `references/function.md` (not for a tweak), plus `references/reference.md` when it points at something to resemble.
 
 1. Plan line first: `Small job: build it working → try it → check on desktop and phone. Say "full" for the whole process.`
 2. No questions unless you cannot build without the answer. No directions, no new DESIGN.md (follow one that exists, and `CLAUDE.md`).
-3. With a reference: capture it, then **send the feel card as a message before writing any file**, ending in its `Leaving behind:` line (`references/reference.md`). Build it **working**, not a picture of it (`references/function.md`), with at most one design skill and only if it will change the result.
-4. **Always check.** A local HTML file: `sh <this skill's folder>/scripts/check-page.sh <file.html>`, then open both screenshots and fix what it or you find, and **run it again after fixing**: done only when it comes back clean, or you list what is left. Anything else: run it and look. Could not check → say so.
+3. Build it **working**, not a picture of it (`references/function.md`), with at most one design skill and only if it will change the result. Editing files that already exist → `snapshot.sh save` them first, so "undo" works.
+4. **Always check** (the `use:` line must say `"tested":true,"pass":true` for anything with items; "not tested" → add the hooks). A local HTML file: `sh <this skill's folder>/scripts/check-page.sh <file.html>`, then open both screenshots and fix what it or you find, and **run it again after fixing**: done only when it comes back clean, or you list what is left. Anything else: run it and look. Could not check → say so.
 5. Reply: what changed, what it can do, how to open it, what is made up, what was not tried.
 
 ## Full runs: never skip
 
 A full run is anything that is not the light path or an audit. With or without a person watching:
 1. **Before the first edit**: the plan (above).
-2. **While building**: `references/function.md`. With a reference to resemble: `references/reference.md`, and send its feel card (with `Leaving behind:`) as a message before writing any file.
+2. **While building**: `references/function.md`. With a reference: `references/reference.md`, after the stop above. Before editing files that exist: `scripts/snapshot.sh save` them.
 3. **Before saying done**: `references/review-loop.md` and `references/states.md`.
 
 ## Arguments

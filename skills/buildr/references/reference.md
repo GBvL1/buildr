@@ -18,7 +18,7 @@ Read it from the request:
 
 ## 3. Feel card
 
-Write it for the user, eight short lines, in plain words. Measurements back each line where you have them. Check-ins and co-pilot: show it and wait for OK (it replaces the direction pick); hands-off and the light path: show it and go.
+Write it for the user, short lines in plain words; measurements back each line where you have them. **Then stop and wait** for OK or changes ("warmer", "calmer", "denser", "closer", or their own words), ending your turn with no project file written. It replaces the direction pick. Only "just do it" / `--hands-off` skips the stop. After a change, show only the lines that changed, then build (no second stop unless they ask).
 
 ```
 Feel: calm, precise, expensive
@@ -49,5 +49,5 @@ Close match: follow layout and proportions as asked; still never copy their logo
 ## 5. Record and reply
 
 - DESIGN.md (when the run writes one): the card under the direction, with the reference and how close. The card replaces the taste pick in §3; at max effort, directions are 2–3 readings of the same card.
-- **Copy check before saying done** (every path, light path too): look at your screenshot next to the reference. Would a stranger say "that's their page with other words"? Any signature move present, or the same arrangement top to bottom → major: change the structure, not just colours. Also check it still feels like the card.
+- **Copy check before saying done** (every path, light path too): take each `Leaving behind:` item in turn and look for it in your screenshot (a renamed version counts: their ID codes with your letters is still their ID codes). Then look at your screenshot next to the reference. Would a stranger say "that's their page with other words"? Any signature move present, or the same arrangement top to bottom → major: change the structure, not just colours. Also check it still feels like the card.
 - Reply: the card, then one line each: **taken** and **not taken**.
