@@ -1,0 +1,15 @@
+TODO
+0 Write report False
+1 Fix login bug True
+2 Book flights to Gothenburg for the autumn planning offsite False
+cmd: TODO
+0 Write report False
+1 Fix login bug True
+2 Book flights to Gothenburg for the autumn planning offsite False
+3 Call dentist False
+cmd: TODO
+0 Write report True
+1 Fix login bug True
+2 Book flights to Gothenburg for the autumn planning offsite False
+3 Call dentist False
+cmd: 

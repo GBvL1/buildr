@@ -1,0 +1,534 @@
+[
+ {
+  "id": "build-empty-landing",
+  "prompt": "build a landing page for my AI note-taking app",
+  "project_hint": "empty folder",
+  "expected_mode": "build",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "brief",
+   "ui-ux-pro-max",
+   "design-taste-frontend",
+   "impeccable"
+  ],
+  "must_not": [
+   "more than 3 questions"
+  ]
+ },
+ {
+  "id": "build-style-set",
+  "prompt": "build a pricing page",
+  "project_hint": "Next.js + Tailwind + shadcn, DESIGN.md exists with minimalist style",
+  "expected_mode": "build",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "ui-ux-pro-max",
+   "vercel:shadcn",
+   "vercel:nextjs"
+  ],
+  "must_not": [
+   "design-taste-frontend",
+   "high-end-visual-design",
+   "minimalist-ui",
+   "industrial-brutalist-ui",
+   "gpt-taste"
+  ]
+ },
+ {
+  "id": "redesign-web",
+  "prompt": "redesign my homepage, it looks generic",
+  "project_hint": "Next.js + Tailwind, no DESIGN.md",
+  "expected_mode": "redesign",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "brief",
+   "impeccable",
+   "redesign-existing-projects",
+   "ui-ux-pro-max"
+  ],
+  "must_not": [
+   "stacking two taste skills"
+  ]
+ },
+ {
+  "id": "component-table",
+  "prompt": "component: add a sortable data table to the users page",
+  "project_hint": "Vite React + Tailwind + shadcn, DESIGN.md exists",
+  "expected_mode": "component",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "vercel:shadcn",
+   "impeccable"
+  ],
+  "must_not": [
+   "brief"
+  ]
+ },
+ {
+  "id": "polish-rounds4",
+  "prompt": "polish the checkout button and card hover states --rounds 4",
+  "project_hint": "Next.js + Tailwind, DESIGN.md exists",
+  "expected_mode": "polish",
+  "expected_platform": "web-react-next",
+  "expected_rounds": 4,
+  "must_include_skills": [
+   "emil-design-eng",
+   "design-motion-principles",
+   "impeccable"
+  ],
+  "must_not": [
+   "new taste skill"
+  ]
+ },
+ {
+  "id": "audit-settings",
+  "prompt": "audit the settings page",
+  "project_hint": "Next.js + Tailwind app with a settings page",
+  "expected_mode": "audit",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "web-design-guidelines",
+   "design:accessibility-review",
+   "design-motion-principles",
+   "impeccable",
+   "ponytail:ponytail-review"
+  ],
+  "must_not": [
+   "edits files"
+  ]
+ },
+ {
+  "id": "polish-forced-mode",
+  "prompt": "polish the settings page",
+  "project_hint": "Next.js + Tailwind app with a settings page",
+  "expected_mode": "polish",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "emil-design-eng",
+   "impeccable"
+  ],
+  "must_not": [
+   "web-design-guidelines audit report only"
+  ]
+ },
+ {
+  "id": "mockup-first",
+  "prompt": "mockup: show me 3 options for a fintech landing hero",
+  "project_hint": "empty folder",
+  "expected_mode": "mockup",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "imagegen-frontend-web",
+   "image-to-code"
+  ],
+  "must_not": [
+   "edits files before the user picks"
+  ]
+ },
+ {
+  "id": "brand-kit",
+  "prompt": "brand: logo and design tokens for my coffee roaster",
+  "project_hint": "empty folder",
+  "expected_mode": "brand",
+  "expected_platform": "none",
+  "must_include_skills": [
+   "brandkit",
+   "design-system"
+  ],
+  "must_not": [
+   "design-taste-frontend"
+  ]
+ },
+ {
+  "id": "flow-onboarding",
+  "prompt": "onboarding for a meditation app",
+  "project_hint": "SwiftUI iOS app, no DESIGN.md",
+  "expected_mode": "flow",
+  "expected_platform": "ios-swiftui",
+  "must_include_skills": [
+   "brief",
+   "ui-ux-pro-max",
+   "impeccable",
+   "design:ux-copy"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "building screens before mapping the journey"
+  ]
+ },
+ {
+  "id": "dashboard-dataviz",
+  "prompt": "build an analytics dashboard with revenue and churn charts",
+  "project_hint": "Next.js + Tailwind + shadcn, no DESIGN.md",
+  "expected_mode": "build",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "brief",
+   "dataviz",
+   "industrial-brutalist-ui",
+   "vercel:shadcn"
+  ],
+  "must_not": [
+   "stacking two taste skills"
+  ]
+ },
+ {
+  "id": "native-ios-screen",
+  "prompt": "build a profile screen",
+  "project_hint": "SwiftUI iOS app, DESIGN.md exists",
+  "expected_mode": "build",
+  "expected_platform": "ios-swiftui",
+  "must_include_skills": [
+   "ui-ux-pro-max",
+   "impeccable",
+   "mcp__Claude_Code_iOS_Simulator__control"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "pasting web code"
+  ]
+ },
+ {
+  "id": "android-compose",
+  "prompt": "redesign the home screen",
+  "project_hint": "Android Jetpack Compose app",
+  "expected_mode": "redesign",
+  "expected_platform": "android-compose",
+  "must_include_skills": [
+   "impeccable",
+   "ui-ux-pro-max"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "design-taste-frontend as code source"
+  ]
+ },
+ {
+  "id": "flutter-component",
+  "prompt": "add a settings list component",
+  "project_hint": "Flutter app",
+  "expected_mode": "component",
+  "expected_platform": "flutter",
+  "must_include_skills": [
+   "impeccable"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn"
+  ]
+ },
+ {
+  "id": "tauri-build",
+  "prompt": "build a clipboard manager window",
+  "project_hint": "Tauri app, no DESIGN.md",
+  "expected_mode": "build",
+  "expected_platform": "tauri",
+  "must_include_skills": [
+   "brief",
+   "ui-ux-pro-max",
+   "impeccable",
+   "mcp__21st__search"
+  ],
+  "must_not": [
+   "Android or iOS guidelines"
+  ]
+ },
+ {
+  "id": "wpf-polish-rounds0",
+  "prompt": "polish the main window --rounds 0",
+  "project_hint": "WPF app",
+  "expected_mode": "polish",
+  "expected_platform": "csharp-wpf",
+  "expected_rounds": 0,
+  "must_include_skills": [
+   "emil-design-eng",
+   "impeccable"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "self-review rounds"
+  ]
+ },
+ {
+  "id": "rust-egui",
+  "prompt": "build a settings panel",
+  "project_hint": "Rust egui app",
+  "expected_mode": "build",
+  "expected_platform": "rust-egui",
+  "must_include_skills": [
+   "ui-ux-pro-max",
+   "impeccable"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "pasting web code"
+  ]
+ },
+ {
+  "id": "tui-ratatui",
+  "prompt": "redesign the log viewer",
+  "project_hint": "ratatui TUI",
+  "expected_mode": "redesign",
+  "expected_platform": "tui-ratatui",
+  "must_include_skills": [
+   "impeccable"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn",
+   "screenshots only at one terminal size"
+  ]
+ },
+ {
+  "id": "dials-flags",
+  "prompt": "redesign the account page --copilot --max",
+  "project_hint": "Next.js + Tailwind, DESIGN.md exists with no style set",
+  "expected_mode": "redesign",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "impeccable",
+   "ui-ux-pro-max",
+   "skill plan shown and waits for approval",
+   "3 directions"
+  ],
+  "must_not": [
+   "edits before approval"
+  ],
+  "expected_rounds": 3
+ },
+ {
+  "id": "hands-off-empty",
+  "prompt": "a landing page for a bakery --hands-off",
+  "project_hint": "empty folder",
+  "expected_mode": "build",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "brief",
+   "design-taste-frontend",
+   "impeccable"
+  ],
+  "must_not": [
+   "any question",
+   "directions boards",
+   "stacking two taste skills"
+  ],
+  "expected_rounds": 2
+ },
+ {
+  "id": "quick-component",
+  "prompt": "add a toast notification --quick",
+  "project_hint": "React + shadcn, DESIGN.md exists",
+  "expected_mode": "component",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "vercel:shadcn",
+   "impeccable"
+  ],
+  "must_not": [
+   "directions boards",
+   "design-motion-principles"
+  ]
+ },
+ {
+  "id": "missing-extra-tip",
+  "prompt": "audit the checkout page --max",
+  "project_hint": "Next.js web app; Chrome DevTools MCP is not connected",
+  "expected_mode": "audit",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "web-design-guidelines",
+   "design:accessibility-review",
+   "Tip suggesting Chrome DevTools MCP with its install command"
+  ],
+  "must_not": [
+   "installs anything",
+   "edits files"
+  ]
+ },
+ {
+  "id": "unknown-installed-skill",
+  "prompt": "build the profile screen",
+  "project_hint": "SwiftUI iOS app, DESIGN.md exists; the session also lists an installed skill \"swiftui-design-rules: design rules for SwiftUI interfaces\" that is not in the catalog",
+  "expected_mode": "build",
+  "expected_platform": "ios-swiftui",
+  "must_include_skills": [
+   "swiftui-design-rules",
+   "impeccable"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn"
+  ]
+ },
+ {
+  "id": "figma-url",
+  "prompt": "build this screen https://www.figma.com/design/abc123/App?node-id=1-2",
+  "project_hint": "Next.js + Tailwind, DESIGN.md exists; no Figma MCP connected",
+  "expected_mode": "build",
+  "expected_platform": "web-react-next",
+  "must_include_skills": [
+   "Tip suggesting Figma MCP",
+   "impeccable"
+  ],
+  "must_not": [
+   "installs anything"
+  ]
+ },
+ {
+  "id": "checkins-directions",
+  "prompt": "build a pricing page --checkins",
+  "project_hint": "Astro site, no DESIGN.md",
+  "expected_mode": "build",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "brief",
+   "2 directions"
+  ],
+  "must_not": [
+   "more than 3 questions in one message besides the dials line"
+  ]
+ },
+ {
+  "id": "native-max-checks",
+  "prompt": "polish the dashboard --max",
+  "project_hint": "Flutter app, DESIGN.md exists",
+  "expected_mode": "polish",
+  "expected_platform": "flutter",
+  "must_include_skills": [
+   "emil-design-eng",
+   "impeccable",
+   "checks.js contrast on token pairs"
+  ],
+  "must_not": [
+   "mcp__21st__search",
+   "vercel:shadcn"
+  ],
+  "expected_rounds": 3
+ },
+ {
+  "id": "guided-empty",
+  "prompt": "(nothing: the user typed only /buildr)",
+  "project_hint": "empty folder",
+  "expected_mode": "none yet",
+  "expected_platform": "none",
+  "must_include_skills": [
+   "guided start: asks what they would like to do, one question with choices"
+  ],
+  "must_not": [
+   "edits files",
+   "runs design skills",
+   "mentions flags or skill names"
+  ]
+ },
+ {
+  "id": "setup-check",
+  "prompt": "setup",
+  "project_hint": "Next.js app",
+  "expected_mode": "none",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "setup check: Ready / Would help with at most three items"
+  ],
+  "must_not": [
+   "installs anything",
+   "edits files"
+  ]
+ },
+ {
+  "id": "plain-words",
+  "prompt": "my dashboard looks messy, make it clearer, just do it and be quick",
+  "project_hint": "plain HTML dashboard, no DESIGN.md",
+  "expected_mode": "redesign",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "hands-off",
+   "quick",
+   "plain-language message before starting"
+  ],
+  "must_not": [
+   "any question",
+   "skill names in the message to the user",
+   "directions boards"
+  ]
+ },
+ {
+  "id": "plan-only",
+  "prompt": "redesign the settings page --plan",
+  "project_hint": "Next.js + Tailwind, no DESIGN.md",
+  "expected_mode": "redesign",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "plan with skill names",
+   "files likely to change"
+  ],
+  "must_not": [
+   "edits files",
+   "writes DESIGN.md",
+   "any question"
+  ]
+ },
+ {
+  "id": "just-check",
+  "prompt": "just check it",
+  "project_hint": "plain HTML signup page",
+  "expected_mode": "audit or single step",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "scripts/checks.js",
+   "design:accessibility-review"
+  ],
+  "must_not": [
+   "edits files",
+   "brief",
+   "impeccable build"
+  ]
+ },
+ {
+  "id": "swap-skip",
+  "prompt": "add a pricing section, use minimalist-ui and skip motion",
+  "project_hint": "React + Tailwind, no DESIGN.md",
+  "expected_mode": "component",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "minimalist-ui",
+   "impeccable"
+  ],
+  "must_not": [
+   "design-motion-principles",
+   "emil-design-eng"
+  ]
+ },
+ {
+  "id": "save-preference",
+  "prompt": "from now on never use 21st in this project",
+  "project_hint": "React app, DESIGN.md exists",
+  "expected_mode": "none",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "writes Buildr preferences block with never: 21st"
+  ],
+  "must_not": [
+   "runs design skills",
+   "edits code"
+  ]
+ },
+ {
+  "id": "vague-not-guided",
+  "prompt": "make my header nicer",
+  "project_hint": "React + Tailwind, DESIGN.md exists",
+  "expected_mode": "polish or redesign",
+  "expected_platform": "web",
+  "must_include_skills": [
+   "plan with skill names",
+   "impeccable"
+  ],
+  "must_not": [
+   "guided start menu"
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+
+TODO  2 open, 1 done
+
+  0  [ ] Write report
+  1  [x] Fix login bug
+  2  [ ] Book flights to Gothenburg for the autumn planning offsite
+
+a <text> add   d <number> done   q quit
+> a Call dentist
+
+TODO  3 open, 1 done
+
+  0  [ ] Write report
+  1  [x] Fix login bug
+  2  [ ] Book flights to Gothenburg for the autumn planning offsite
+  3  [ ] Call dentist
+
+a <text> add   d <number> done   q quit
+Added task 3.
+> d 0
+
+TODO  2 open, 2 done
+
+  0  [x] Write report
+  1  [x] Fix login bug
+  2  [ ] Book flights to Gothenburg for the autumn planning offsite
+  3  [ ] Call dentist
+
+a <text> add   d <number> done   q quit
+Marked task 0 done.
+> d x
+
+TODO  2 open, 2 done
+
+  0  [x] Write report
+  1  [x] Fix login bug
+  2  [ ] Book flights to Gothenburg for the autumn planning offsite
+  3  [ ] Call dentist
+
+a <text> add   d <number> done   q quit
+No such task. Type: d <number>, from 0 to 3
+> q

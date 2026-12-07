@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallyhall: shared expense tracking for housing associations</title>
+<meta name="description" content="Record shared costs, split them by your association's own key, and show every resident where the money went.">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f0;--surface:#fff;--text:#10231c;--muted:#47594f;--accent:#0b5d43;--on:#fff;--line:#c9d6cf;--field:#6d8076;--danger:#a3231b;--out:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1714;--surface:#16231e;--text:#e8f0ec;--muted:#a7b9b0;--accent:#6fd3a8;--on:#06251a;--line:#2b3d35;--field:#728a7f;--danger:#ff9d94}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--accent);color:var(--on)}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,3.75rem)}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:16px}
+h3{font-size:1.25rem;margin-bottom:8px}
+p{max-width:62ch;text-wrap:pretty}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px}a.skip{display:inline-flex;align-items:center;min-height:44px}a.skip:focus{left:16px;top:8px;background:var(--surface);padding:12px;z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+nav{display:flex;gap:28px;align-items:center}
+nav a:not(.btn){color:var(--text);text-decoration:none;padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);font-family:inherit;font-size:1rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform 140ms var(--out),filter 140ms}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{filter:brightness(1.12)}}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:96px}
+.hero>div:first-child>p{font-size:1.2rem;margin:24px 0 32px;max-width:44ch}
+.actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.more{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+.split{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+.split h2{font-size:1.25rem;margin-bottom:2px}
+fieldset{border:0;padding:0;margin:20px 0 8px}
+legend{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keys label{cursor:pointer}
+.keys input{position:absolute;opacity:0}
+.keys span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:8px;font-size:.95rem}
+.keys input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.keys input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+th span{font-weight:400;color:var(--muted);margin-left:8px}
+td{text-align:right;white-space:nowrap}
+tfoot th,tfoot td{border:0;font-weight:700}
+td b{display:none;animation:in 200ms var(--out)}
+@keyframes in{from{transform:translateY(4px)}}
+.split:has(#k0:checked) .k0,.split:has(#k1:checked) .k1,.split:has(#k2:checked) .k2{display:inline-block}
+.note{font-size:.9rem;margin-top:12px}
+section.wrap{padding-top:80px;padding-bottom:80px;border-top:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px;padding:0;list-style:none}
+.flow li{border-top:3px solid var(--accent);padding-top:20px}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+dl div{padding:20px 0;border-bottom:1px solid var(--line)}
+dl div:first-child{padding-top:0}
+dt{font-weight:700}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:18px 0}
+details p{padding-bottom:18px}
+form{margin-top:28px;max-width:520px}
+label[for=email]{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+input[type=email]{flex:1;min-width:220px;min-height:48px;padding:0 14px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--field);border-radius:8px;caret-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--danger)}
+#msg{margin-top:10px;min-height:1.6em}
+#msg.err{color:var(--danger)}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:.95rem}
+@media(max-width:860px){
+ .hero,.two,.flow{grid-template-columns:minmax(0,1fr);gap:40px}
+ .hero{padding-top:32px;padding-bottom:64px}
+ nav a:not(.btn){display:none}
+ section.wrap{padding-top:56px;padding-bottom:56px}
+ .split{padding:20px}
+ th span{display:block;margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+ <a class="logo" href="#main">Tallyhall</a>
+ <nav aria-label="Main"><a href="#how">How it works</a><a href="#board">For the board</a><a href="#faq">Questions</a><a class="btn" href="#access">Request access</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+ <div>
+  <h1>Every shared cost, split and accounted for.</h1>
+  <p class="muted">Tallyhall tracks your housing association's expenses and shows each household exactly what it owes, and why.</p>
+  <div class="actions"><a class="btn" href="#access">Request access</a><a class="more" href="#how">See how it works</a></div>
+ </div>
+ <div class="split" role="group" aria-label="Example: splitting one cost">
+  <h2>Roof repair, north stairwell</h2>
+  <p class="muted">€48 000, shared by four apartments</p>
+  <fieldset><legend>Split the cost by</legend><div class="keys">
+   <label><input type="radio" name="key" id="k0"><span>Equal parts</span></label>
+   <label><input type="radio" name="key" id="k1" checked><span>Ownership share</span></label>
+   <label><input type="radio" name="key" id="k2"><span>Floor area</span></label>
+  </div></fieldset>
+  <table aria-live="polite"><caption class="skip">Amount owed per apartment</caption><tbody><tr><th scope="row">Apt 1A <span>Okafor</span></th><td><b class="k0">€12 000</b><b class="k1">€13 200</b><b class="k2">€13 440</b></td></tr><tr><th scope="row">Apt 1B <span>Lindqvist</span></th><td><b class="k0">€12 000</b><b class="k1">€10 800</b><b class="k2">€9 920</b></td></tr><tr><th scope="row">Apt 2A <span>Moreau</span></th><td><b class="k0">€12 000</b><b class="k1">€8 640</b><b class="k2">€7 680</b></td></tr><tr><th scope="row">Apt 2B <span>Haddad-Villanueva</span></th><td><b class="k0">€12 000</b><b class="k1">€15 360</b><b class="k2">€16 960</b></td></tr></tbody>
+  <tfoot><tr><th scope="row">Total</th><td>€48 000</td></tr></tfoot></table>
+  <p class="note muted">Example data. Try the three keys.</p>
+ </div>
+</div>
+<section id="how" class="wrap">
+ <h2>From invoice to settled</h2>
+ <p class="muted">One record per cost, followed from the day it arrives until the last household has paid.</p>
+ <ol class="flow">
+  <li><h3>Record the cost</h3><p>Add the amount, supplier and invoice. Whoever paid out of pocket is noted for repayment.</p></li>
+  <li><h3>Apply your key</h3><p>Split by ownership share, floor area or equal parts, as your statutes say. Leave out households a cost does not concern.</p></li>
+  <li><h3>Follow the payments</h3><p>Each household sees its own balance. The treasurer sees who is still outstanding.</p></li>
+ </ol>
+</section>
+<section id="board" class="wrap two">
+ <div><h2>Answers ready before the annual meeting</h2><p class="muted">Treasurers change. The record should not live in one person's spreadsheet.</p></div>
+ <dl>
+  <div><dt>A history anyone on the board can read</dt><dd>See who added or changed an entry, and when.</dd></div>
+  <div><dt>Receipts attached to the cost</dt><dd>The invoice sits next to the amount it explains.</dd></div>
+  <div><dt>Export for your auditor</dt><dd>Download a year of entries as a spreadsheet file.</dd></div>
+ </dl>
+</section>
+<section id="faq" class="wrap two">
+ <h2>Questions boards ask</h2>
+ <div>
+  <details><summary>Does Tallyhall replace our accounting?</summary><p>No. It tracks shared costs and who owes what. Your bookkeeping and annual accounts stay where they are.</p></details>
+  <details><summary>Does Tallyhall move money?</summary><p>No. Households pay the way they do today, and you mark payments as received.</p></details>
+  <details><summary>What if our statutes use a different key?</summary><p>Tell us how your association splits costs when you request access.</p></details>
+ </div>
+</section>
+<section id="access" class="wrap">
+ <h2>Bring it to your next board meeting</h2>
+ <p class="muted">Leave your email and we will get in touch about access for your association.</p>
+ <form novalidate>
+  <label for="email">Your email</label>
+  <div class="row"><input id="email" type="email" autocomplete="email" required aria-describedby="msg"><button class="btn">Request access</button></div>
+  <p id="msg" role="status"></p>
+ </form>
+</section>
+</main>
+<footer><div class="wrap muted">Tallyhall. Shared expense tracking for housing associations.</div></footer>
+<script>
+// shortcut: no backend, wire the submit to a real endpoint before launch
+const f=document.querySelector('form'),e=document.getElementById('email'),m=document.getElementById('msg');
+f.addEventListener('submit',ev=>{ev.preventDefault();const ok=e.value.trim()&&e.validity.valid;
+e.setAttribute('aria-invalid',!ok);m.className=ok?'':'err';
+m.textContent=ok?'This preview is not connected yet, so nothing was sent.':'Enter an email address like name@example.org.';if(!ok)e.focus()});
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--text:#0f172a;--muted:#475569;--line:#dbe1ea;--control:#64748b;--accent:#0369a1;--danger:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:70rem;margin:0 auto;padding:32px 24px 48px}
+h1,h2{margin:0;letter-spacing:-.02em;line-height:1.2}
+h1{font-size:1.75rem}h2{font-size:1.25rem}
+header p{margin:4px 0 24px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+dl{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1px;margin:0 0 32px;background:var(--line)}
+dl div{display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);padding:16px 20px}
+dt{color:var(--muted);font-size:.875rem}
+dd{margin:4px 0 0;font-size:2rem;font-weight:650;letter-spacing:-.02em}
+dl div:first-child dd{font-size:3rem;line-height:1.1}
+.bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.bar h2{line-height:44px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:block;width:100%;font-size:.875rem;color:var(--muted);margin-bottom:-4px}
+input,button{font:inherit;min-height:44px;border-radius:8px;padding:8px 16px}
+input{flex:1 1 14rem;min-width:0;border:1px solid var(--control);background:var(--surface);color:var(--text)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s ease}
+button:hover{background:#075985}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:#bae6fd}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:.875rem;color:var(--muted);font-weight:600}
+.num{text-align:right}
+.ok{color:var(--muted)}.bad{color:var(--danger);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#empty{padding:24px 16px;text-align:center}
+#empty p{margin:0 0 12px}
+@media (max-width:40rem){
+  main{padding:24px 12px 32px}
+  dl{grid-template-columns:1fr 1fr 1fr}
+  dl div{padding:12px}
+  dl div:first-child{grid-column:1/-1}
+  dd{font-size:1.5rem}
+  th,td{padding:12px 6px;font-size:.875rem}
+  .bar h2{line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Dashboard</h1>
+  <p>Last month</p>
+</header>
+
+<dl class="panel">
+  <div><dt>Revenue</dt><dd>48,210</dd></div>
+  <div><dt>New customers</dt><dd>126</dd></div>
+  <div><dt>Churn</dt><dd>3.1%</dd></div>
+  <div><dt>Open tickets</dt><dd>17</dd></div>
+</dl>
+
+<section aria-labelledby="orders">
+  <div class="bar">
+    <h2 id="orders">Recent orders</h2>
+    <form role="search">
+      <label for="q">Search orders by customer or number</label>
+      <input id="q" type="search" autocomplete="off">
+      <button>Search</button>
+    </form>
+  </div>
+  <div class="panel">
+    <table aria-labelledby="orders">
+      <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><td>1041</td><td>Nordic Supply AB</td><td class="num">1,290</td><td class="bad">Needs attention</td></tr>
+        <tr><td>1040</td><td>Hill &amp; Sons</td><td class="num">310</td><td class="ok">OK</td></tr>
+        <tr><td>1039</td><td>Bluefin Foods International Distribution Ltd</td><td class="num">9,800</td><td class="ok">OK</td></tr>
+      </tbody>
+    </table>
+    <div id="empty" hidden>
+      <p>No recent orders match your search.</p>
+      <button type="button" id="clear">Show all orders</button>
+    </div>
+  </div>
+  <p id="status" role="status" class="sr"></p>
+</section>
+</main>
+<script>
+const q = document.getElementById('q'), rows = [...document.querySelectorAll('tbody tr')];
+function filter() {
+  const term = q.value.trim().toLowerCase();
+  let n = 0;
+  for (const r of rows) {
+    const hit = (r.cells[0].textContent + ' ' + r.cells[1].textContent).toLowerCase().includes(term);
+    r.hidden = !hit;
+    n += hit;
+  }
+  document.querySelector('table').hidden = !n;
+  document.getElementById('empty').hidden = !!n;
+  document.getElementById('status').textContent = term ? `Showing ${n} of ${rows.length} orders` : '';
+}
+document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); filter(); });
+q.addEventListener('input', () => { if (!q.value) filter(); });
+document.getElementById('clear').addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Self-test for checks.js. Open this page, evaluate checks.js, then run buildrChecksSelfTest(). Expected = ids marked data-expect. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buildr checks fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+  .row { margin: 8px 0; }
+  .clip { width: 80px; overflow: hidden; white-space: nowrap; }
+  .ellipsis { width: 80px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .wide { width: 3000px; height: 10px; background: #eee; }
+  .scroller { width: 200px; overflow-x: auto; }
+  .scroller > div { width: 1200px; }
+  .dark { background: #222; padding: 8px; }
+  .grad { background: linear-gradient(#000, #333); padding: 8px; color: #444; }
+</style>
+</head>
+<body>
+  <!-- contrast: fail -->
+  <p id="c-fail" data-expect="contrast" style="color:#999">Low contrast body text</p>
+  <p id="c-alpha" data-expect="contrast" style="color:rgba(0,0,0,0.3)">Translucent text</p>
+  <div class="dark"><span id="c-dark" data-expect="contrast" style="color:#555">Grey on dark</span></div>
+  <!-- contrast: pass -->
+  <p id="c-ok" style="color:#595959">4.5:1 text passes</p>
+  <p id="c-large" style="color:#949494;font-size:24px">Large text at 3:1 passes</p>
+  <button id="c-disabled" disabled style="color:#ccc;width:48px;height:48px">Off</button>
+  <div class="grad"><span id="c-skip">Over a gradient: skipped</span></div>
+
+  <!-- targets -->
+  <button id="t-small" data-expect="targets" style="width:16px;height:16px;padding:0">x</button>
+  <button id="t-ok" style="width:48px;height:48px">OK</button>
+  <p>Inline <a href="#" id="t-inline">link in a sentence</a> is exempt.</p>
+
+  <!-- names -->
+  <img id="n-img" data-expect="names" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="24" height="24">
+  <img id="n-img-ok" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="24" height="24">
+  <input id="n-input" data-expect="names" placeholder="placeholder is not a label" style="height:32px">
+  <label>Email <input id="n-input-ok" style="height:32px"></label>
+  <button id="n-btn" data-expect="names" style="width:48px;height:48px"><svg width="16" height="16"></svg></button>
+  <button id="n-btn-ok" aria-label="Close" style="width:48px;height:48px"><svg width="16" height="16"></svg></button>
+
+  <!-- overflow -->
+  <div class="row clip" id="o-clip" data-expect="overflow">This text is cut off without an ellipsis</div>
+  <div class="row ellipsis" id="o-ellipsis">This text is truncated on purpose</div>
+  <div class="row scroller" id="o-scroller"><div>contained wide content in a scroll box</div></div>
+  <div class="row wide" id="o-wide" data-expect="overflow"></div>
+  <span id="o-sronly" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Screen reader only text</span>
+
+<script src="checks.js"></script>
+<script>
+  // Compares buildrChecks() output with data-expect markers. Returns {pass, missing[], unexpected[]}.
+  function buildrChecksSelfTest() {
+    const r = buildrChecks({ minTarget: 24 });
+    const hits = [];
+    for (const k of ['contrast', 'targets', 'names', 'overflow']) for (const f of r[k]) if (f.where) hits.push([k, f.where]);
+    const idOf = (w) => (w.match(/#([\w-]+)/) || [])[1];
+    const got = new Set(hits.map(([k, w]) => k + ':' + idOf(w)));
+    const want = new Set([...document.querySelectorAll('[data-expect]')].map((e) => e.dataset.expect + ':' + e.id));
+    const missing = [...want].filter((x) => !got.has(x));
+    const unexpected = [...got].filter((x) => !want.has(x));
+    const pageScroll = r.overflow.some((o) => o.kind === 'page-scrolls-x');
+    return { pass: !missing.length && !unexpected.length && pageScroll && r.contrastSkipped >= 1, missing, unexpected, pageScroll, skipped: r.contrastSkipped };
+  }
+</script>
+</body>
+</html>
