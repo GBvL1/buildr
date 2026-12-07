@@ -58,6 +58,21 @@ Not sure you're ready? Type `/buildr setup`.
 
 Modes, flags, checks and tests: [docs/DETAILS.md](docs/DETAILS.md).
 
+## What it runs and sends
+
+- buildr is a set of instructions for Claude plus two small checking scripts. It has no server, account or tracking, and collects no data.
+- The page checker opens your local HTML file in headless Chrome. It saves screenshots in a `.buildr/` folder and removes its temporary files. If your page loads things from the internet, Chrome loads them.
+- It writes your project files, including `DESIGN.md`.
+- It uses design skills and connectors you already have. A component search, such as 21st.dev, sends the search words to that service.
+- It never installs anything without asking.
+
+## Problems
+
+- **`/buildr` is not found:** with the plugin install the command is `/buildr:buildr`.
+- **"no Chrome found":** install Chrome or Chromium, or set `CHROME` to its path.
+- **Too many steps:** add "quick" to your request.
+- Anything else, including security problems: [open an issue](https://github.com/GBvL1/buildr/issues).
+
 ## Price
 
 Free. Use it, change it, share it ([MIT license](LICENSE)). Paying is never required.
