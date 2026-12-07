@@ -12,13 +12,14 @@ dir=$(cd "$(dirname "$1")" && pwd)
 out=$(mkdir -p "${2:-$dir/.buildr}" && cd "${2:-$dir/.buildr}" && pwd)
 page="$dir/.buildr-page.html"; wrap="$dir/.buildr-wrap.html"
 trap 'rm -f "$page" "$wrap"' EXIT
-{ cat "$1"; printf '<script src="file://%s/checks.js"></script><script>addEventListener("load",()=>setTimeout(()=>parent.postMessage(JSON.stringify(buildrChecks()),"*"),500))</script>' "$skill"; } > "$page"
+{ cat "$1"; printf '<script src="file://%s/checks.js"></script><script>addEventListener("load",()=>setTimeout(async()=>{const r=buildrChecks();if(location.search&&innerWidth>800)r.smoke=await buildrSmoke();parent.postMessage(JSON.stringify(r),"*")},500))</script>' "$skill"; } > "$page"
 status=0
 for size in 1440x900 390x844; do
   w=${size%x*}; h=${size#*x}; win=$w; [ "$win" -lt 500 ] && win=500
-  printf '<!doctype html><body style="margin:0"><script>addEventListener("message",e=>{const p=document.createElement("pre");p.id="r";p.hidden=true;p.textContent=e.data;document.body.append(p)})</script><iframe src=".buildr-page.html" style="border:0;width:%spx;height:%spx"></iframe>' "$w" "$h" > "$wrap"
-  report=$("$c" --headless --disable-gpu --virtual-time-budget=4000 --window-size="$win,$h" --screenshot="$out/$w.png" "file://$wrap" >/dev/null 2>&1
-    "$c" --headless --disable-gpu --virtual-time-budget=4000 --window-size="$win,$h" --dump-dom "file://$wrap" 2>/dev/null |
+  printf '<!doctype html><body style="margin:0"><script>addEventListener("message",e=>{const p=document.createElement("pre");p.id="r";p.hidden=true;p.textContent=e.data;document.body.append(p)})</script><iframe src=".buildr-page.html%s" style="border:0;width:%spx;height:%spx"></iframe>' "" "$w" "$h" > "$wrap"
+  report=$("$c" --headless --disable-gpu --virtual-time-budget=6000 --window-size="$win,$h" --screenshot="$out/$w.png" "file://$wrap" >/dev/null 2>&1
+    sed 's/page.html"/page.html?smoke"/' "$wrap" > "$wrap.2" && mv "$wrap.2" "$wrap" # smoke clicks mutate the page: only after the screenshot
+    "$c" --headless --disable-gpu --virtual-time-budget=6000 --window-size="$win,$h" --dump-dom "file://$wrap" 2>/dev/null |
     sed -n 's/.*<pre id="r"[^>]*>\(.*\)<\/pre>.*/\1/p' | sed 's/&lt;/</g;s/&gt;/>/g;s/&amp;/\&/g')
   if [ -n "$report" ]; then echo "$w: $report"; else echo "$w: no report (page error?)" >&2; status=1; fi
 done

@@ -1,6 +1,6 @@
 ---
 name: buildr
-description: "One command for UI design and building on any platform: web, iOS/Android, Flutter, React Native, desktop (Tauri, Electron, C#, Rust, Qt) and terminal UIs. Interprets the request, maps it onto the design skills the user has installed (ui-ux-pro-max, impeccable, taste skills, 21st.dev, shadcn, motion, accessibility, ponytail review and any other design skill it finds), suggests better ones they lack, keeps a brief in DESIGN.md, can render 2–3 design directions, measures contrast/touch targets/overflow, then screenshots, critiques and fixes its own work. Two dials: involvement (hands-off / check-ins / co-pilot) and effort (quick / standard / max). Use on /buildr, or when the user asks to build, design, redesign, polish, animate or audit an app, website, screen, page, flow or component."
+description: "One command for UI design and building on any platform: web, iOS/Android, Flutter, React Native, desktop (Tauri, Electron, C#, Rust, Qt) and terminal UIs. Interprets the request, maps it onto the design skills the user has installed (ui-ux-pro-max, impeccable, taste skills, 21st.dev, shadcn, motion, accessibility, ponytail review and any other design skill it finds), suggests better ones they lack, keeps a brief in DESIGN.md, can render 2–3 design directions, builds UIs that actually work (saved data, working forms), can take the feel of a site or screenshot, measures contrast/touch targets/overflow and clicks every button, then screenshots, critiques and fixes its own work. Two dials: involvement (hands-off / check-ins / co-pilot) and effort (quick / standard / max). Use on /buildr, or when the user asks to build, design, redesign, polish, animate or audit an app, website, screen, page, flow or component."
 argument-hint: "say what you want in plain words, or leave empty to be guided"
 ---
 
@@ -16,21 +16,30 @@ Ponytail rules apply the whole way: reuse what the project has before adding, th
 
 `references/control.md` when the user wants to steer: skip or swap steps, run one step only ("just check it"), **plan only** (`--plan`: change nothing), or save preferences.
 
+## Your first message: the plan (every run, watched or not)
+
+Before any tool call that creates or changes a file, your first text to the user is the plan, even when nobody is watching and even on the light path. Reading files first is fine. Write it as text in your reply, **before** you call Write, Edit or a command that writes. Copy this shape and fill it in (light path: the line below instead):
+
+> Plan: <step> → <step> → build it working → try it → check. <When I'll stop for you, or "No stops: I'll decide and tell you.">
+
+Details: `references/guide.md`. A run with no plan line before its first edit has gone wrong: stop and write it.
+
 ## Small jobs (light path)
 
-The request calls itself small ("very simple", "quick", "small", "just a…") or only tweaks something existing (spacing, a colour, a label), it has no mode or dial flag, and it is not an audit: **this section is the whole run**. Load no references.
+The request calls itself small ("very simple", "quick", "small", "just a…") or only tweaks something existing (spacing, a colour, a label), it has no mode or dial flag, and it is not an audit: **this section is the whole run**. Load only `references/function.md` (not for a tweak), plus `references/reference.md` when it points at something to resemble.
 
-1. Say one plan line before editing: `Small job: build → check on desktop and phone. Say "full" for the whole process.`
+1. Plan line first: `Small job: build it working → try it → check on desktop and phone. Say "full" for the whole process.`
 2. No questions unless you cannot build without the answer. No directions, no new DESIGN.md (follow one that exists, and `CLAUDE.md`).
-3. Build, with at most one design skill and only if it will change the result.
-4. **Always check.** A local HTML file: `sh <this skill's folder>/scripts/check-page.sh <file.html>`, then open both screenshots and fix what it or you find. Anything else: run it and look. Could not check → say so.
-5. Reply: what changed, how to open it, what is made up, what was not checked.
+3. With a reference: capture it, then **send the feel card as a message before writing any file**, ending in its `Leaving behind:` line (`references/reference.md`). Build it **working**, not a picture of it (`references/function.md`), with at most one design skill and only if it will change the result.
+4. **Always check.** A local HTML file: `sh <this skill's folder>/scripts/check-page.sh <file.html>`, then open both screenshots and fix what it or you find, and **run it again after fixing**: done only when it comes back clean, or you list what is left. Anything else: run it and look. Could not check → say so.
+5. Reply: what changed, what it can do, how to open it, what is made up, what was not tried.
 
-## Two stops you never skip (full runs)
+## Full runs: never skip
 
 A full run is anything that is not the light path or an audit. With or without a person watching:
-1. **Before the first edit**: read `references/guide.md` and write the plan line to the user.
-2. **Before saying done**: read `references/review-loop.md` and `references/states.md` and follow them.
+1. **Before the first edit**: the plan (above).
+2. **While building**: `references/function.md`. With a reference to resemble: `references/reference.md`, and send its feel card (with `Leaving behind:`) as a message before writing any file.
+3. **Before saying done**: `references/review-loop.md` and `references/states.md`.
 
 ## Arguments
 
@@ -46,7 +55,7 @@ Plain sentences are enough; everything below is optional.
 1. **Project rules**: `CLAUDE.md`, `DESIGN.md` (settings, preferences, tokens, decision log), `PRODUCT.md`, `SPEC.md`, `.impeccable/`. **Project rules beat buildr.** If DESIGN.md sets a style, do not pick a new one.
 2. **Platform & stack**: detect with `references/platforms.md`.
 3. **Existing components**: what can be reused.
-4. **Interpret** the request into one internal line: `mode · platform · surface (page/screen/flow/component/system) · audience · ambition (fix / improve / showcase) · constraints`. Read what is meant, not only what is said: "make it pop" on a dashboard is polish with hierarchy, not neon; "clean up the settings page" is redesign-light, keep behavior.
+4. **Interpret** the request into one internal line: `mode · platform · surface (page/screen/flow/component/system) · audience · ambition (fix / improve / showcase) · reference (url / image / name / none, and how close) · constraints`. Read what is meant, not only what is said: "make it pop" on a dashboard is polish with hierarchy, not neon; "clean up the settings page" is redesign-light, keep behavior.
 5. **Brief**: no DESIGN.md and the mode is build, redesign or flow → `references/brief.md`. Redesign: look at the current UI before asking. Hands-off: no questions, state the assumptions. Otherwise at most 3 questions plus the dials line, all in one message, then write DESIGN.md.
 
 ## 1. Skill plan
@@ -80,7 +89,7 @@ Load a skill only if it will change the result: a one-screen job does not need t
 | **component** | "add a X": one element inside an existing screen (table, modal, hero, nav…). A whole screen, window, panel or settings page is **build** | components → build in the house style → gate |
 | **polish** | "polish", "make it feel better", "animate", "micro-interactions" | motion feel (emil-design-eng) → what to animate (design-motion-principles) → polish (impeccable) → gate. Quick effort or no animation on the platform (TUI): impeccable polish only, unless motion was asked for |
 | **audit** | "review", "audit", "check", "what's wrong" | every installed critique/a11y/review skill that fits the platform + ponytail:ponytail-review on the page's existing code + `scripts/checks.js` + the review-loop rubric on screenshots. **Report only, change nothing, no loop.** One ranked list. |
-| **mockup** | "show me options", "visual first", from an image or screenshot | image mockups (imagegen-frontend-web / -mobile) → user picks (hands-off: buildr picks) → code (image-to-code on web; build mode with the image as reference on native) |
+| **mockup** | "show me options", "visual first" (an image to resemble is a reference, §3, not mockup) | image mockups (imagegen-frontend-web / -mobile) → user picks (hands-off: buildr picks) → code (image-to-code on web; build mode with the image as reference on native) |
 | **flow** | a journey across screens: onboarding, checkout, sign-up, setup wizard | map the journey: steps, screens, entry/exit, failure paths (research skills when goals are fuzzy) → screens + shared components → show the map → build each screen via **build**, shared components first (co-pilot: approve each) → gate over the whole flow |
 | **brand** | logo, brand kit, tokens, design system | brand visuals (brandkit) / tokens (design-system) / DESIGN.md (stitch-design-taste, impeccable) → directions when the dials say so → tokens into DESIGN.md |
 
@@ -89,6 +98,7 @@ Any mode: charts/dashboards → dataviz first; real wording → the copy skill; 
 ## 3. Direction
 
 DESIGN.md already has a style → use it, skip this.
+A reference to resemble → `references/reference.md`: its feel card is the direction; no taste pick (max effort: directions are 2–3 readings of the card).
 Otherwise the dials decide (`references/dials.md`):
 - **Directions** (`references/directions.md`): render 2–3 real HTML boards with this product's content, show them side by side; the user picks or mixes (hands-off: buildr picks and says why).
 - **No directions** (quick, or hands-off at standard): pick exactly one taste skill:
@@ -120,7 +130,7 @@ Quick effort: steps 1, 4 (one round), 5 (if the involvement dial pauses there) a
 
 1. **ponytail:ponytail-review** on the change.
 2. **Accessibility** skill on what changed.
-3. **States**: `references/states.md` for each changed screen.
+3. **Works and states**: use it as a person would (`references/function.md` §4), then `references/states.md` for each changed screen.
 4. **Review loop**: `references/review-loop.md` — screenshots, `scripts/checks.js` measurements, critique, fix; rounds from the effort dial.
 5. **Check-in** (check-ins, co-pilot): final screenshots + issues left, wait for OK.
 6. **DESIGN.md**, if there is one (component and polish don't create it): tokens if changed; one decision-log line per real decision.

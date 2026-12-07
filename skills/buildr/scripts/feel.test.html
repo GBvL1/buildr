@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Self-check for feel.js. Run: ./feel.sh feel.test.html "$(mktemp -d)" | grep -o '"title":"[^"]*"'   (title is PASS or FAIL ...)
+     Expected: background #fafaf5, text #1a1a2e, accent #e4572e (button + link), surface #e8e8dc,
+     heading Georgia 48px 700, body Arial 16px, button radius 6px, card radius 12px, input radius 4px,
+     transition 150ms, 8px base unit, content width 800px, reduced-motion rule present. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buildr feel fixture</title>
+<style>
+  body { margin: 0; background: #fafaf5; color: #1a1a2e; font: 16px/1.5 Arial, sans-serif; }
+  main { max-width: 800px; margin: 0 auto; }
+  section { padding: 64px 0; }
+  h1 { font: 700 48px/1.25 Georgia, serif; margin: 0 0 16px; }
+  p { margin: 0 0 16px; }
+  a { color: #e4572e; }
+  button { background: #e4572e; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; transition: opacity 150ms ease-out; }
+  input { border: 1px solid #c0c0b0; border-radius: 4px; padding: 8px; }
+  .card { background: #e8e8dc; border-radius: 12px; padding: 24px; height: 160px; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1><span>Fixture heading</span></h1>
+    <p>Body text long enough to be measured as running text, with a <a href="#">link in the accent colour</a> inside it, repeated a little.</p>
+    <button>Go</button> <input aria-label="name">
+  </section>
+  <section>
+    <div class="card"><p>Card copy on a surface colour.</p></div>
+  </section>
+</main>
+<script src="feel.js"></script>
+<script>
+function buildrFeelSelfTest(j = buildrFeel()) {
+  const bad = [];
+  const want = (name, got, exp) => { if (JSON.stringify(got) !== JSON.stringify(exp)) bad.push(`${name}: got ${JSON.stringify(got)}, want ${JSON.stringify(exp)}`); };
+  const color = (role) => (j.colors.find((c) => c.role === role) || {}).hex;
+  want('background', color('background'), '#fafaf5');
+  want('text', color('text'), '#1a1a2e');
+  want('accent', color('accent'), '#e4572e');
+  want('surface', color('surface'), '#e8e8dc');
+  want('heading', [j.type.heading.family, j.type.heading.sizePx, j.type.heading.weight], ['Georgia', 48, '700']);
+  want('body', [j.type.body.family, j.type.body.sizePx], ['Arial', 16]);
+  for (const [g, v] of [['button', '6px'], ['card', '12px'], ['input', '4px']]) want(g + ' radius', j.shape.radii[g]?.[0].value, v);
+  want('duration', j.motion.durations[0]?.value, '150ms');
+  want('reduced motion', j.motion.prefersReducedMotionRules, true);
+  want('base unit', j.spacing.baseUnitPx, 8);
+  want('content width', j.spacing.contentMaxWidthPx, 800);
+  want('no page text', JSON.stringify(j).includes('Fixture heading'), false);
+  return bad;
+}
+addEventListener('load', () => { const bad = buildrFeelSelfTest(); document.title = bad.length ? 'FAIL ' + bad.join('; ') : 'PASS'; });
+</script>
+</body>
+</html>

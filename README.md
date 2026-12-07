@@ -31,6 +31,15 @@ Or just say what you want:
 /buildr is anything wrong with my sign-up page?
 ```
 
+What it builds works: you can add, change and remove things, and they are still there after a reload.
+
+Point it at something you like and it takes the feeling, not a copy:
+
+```
+/buildr a site for my bakery, make it feel like linear.app
+/buildr redesign my dashboard like this screenshot: inspo.png
+```
+
 You can add how you like to work: "just do it", "check with me" or "step by step", and "quick" or "thorough".
 
 It shows its plan before it starts, and you can steer it:
@@ -60,8 +69,9 @@ Modes, flags, checks and tests: [docs/DETAILS.md](docs/DETAILS.md).
 
 ## What it runs and sends
 
-- buildr is a set of instructions for Claude plus two small checking scripts. It has no server, account or tracking, and collects no data.
-- The page checker opens your local HTML file in headless Chrome. It saves screenshots in a `.buildr/` folder and removes its temporary files. If your page loads things from the internet, Chrome loads them.
+- buildr is a set of instructions for Claude plus a few small checking and measuring scripts. It has no server, account or tracking, and collects no data.
+- The page checker opens your local HTML file in headless Chrome and clicks its buttons to find broken ones. It saves screenshots in a `.buildr/` folder and removes its temporary files. If your page loads things from the internet, Chrome loads them.
+- When you point it at a website to take the feel from, Chrome visits that site and measures its colours, fonts and spacing.
 - It writes your project files, including `DESIGN.md`.
 - It uses design skills and connectors you already have. A component search, such as 21st.dev, sends the search words to that service.
 - It never installs anything without asking.

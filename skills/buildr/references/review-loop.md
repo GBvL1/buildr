@@ -15,7 +15,7 @@ Run after the build, before saying done. Rounds come from the effort dial (`refe
    - TUI: drive it with piped input or `script`, with `COLUMNS`/`LINES` set, and save the text output.
    - Let entrance animations finish before capturing or measuring (or emulate reduced motion), else contrast reads false.
 2b. **Measure.**
-   - Web (incl. Tauri/Electron dev server): at each captured width, inject `scripts/checks.js` (path relative to the buildr skill folder) into the page with the browser's JavaScript tool: read the file, then evaluate `<file contents>; buildrChecks()`. It returns JSON `{contrast[], targets[], overflow[], names[]}`. Every finding is `major` in the rubric.
+   - Web (incl. Tauri/Electron dev server): at each captured width, inject `scripts/checks.js` (path relative to the buildr skill folder) into the page with the browser's JavaScript tool: read the file, then evaluate `<file contents>; buildrChecks()`. It returns JSON `{contrast[], targets[], overflow[], names[]}`; `check-page.sh` also adds a click-through `smoke {errors[], dead[]}`. Every finding is `major` in the rubric.
    - Local HTML file (no browser tool needed): `sh <skill>/scripts/check-page.sh <file.html>` screenshots and measures at 1440 and 390.
    - Dev server without a browser JS tool: add `<script src=checks.js>` to a temporary copy, write `buildrChecks()` into the DOM and use headless Chrome `--dump-dom`.
    - TUI: skip colour contrast when the terminal owns the colours.
@@ -35,9 +35,11 @@ Run after the build, before saying done. Rounds come from the effort dial (`refe
 | Platform fit | breaks the platform guideline (HIG / Material / Fluent / GNOME / terminal norms) or looks like a web page in a native app |
 | Motion | animation without purpose, blocks input, ignores reduced motion |
 | Generic | looks like a template: centered-everything, stock gradient hero, identical card grid, emoji icons, placeholder text |
+| Works | a control errors or does nothing; data lost on reload; a form accepts bad input silently (`references/function.md`) |
+| Feel (with a reference) | does not feel like the feel card, or something from its "never take" list slipped in |
 | Brief fit | doesn't feel how the brief says it should feel |
 
-4. **Fix** every `major`, then the cheapest `minor`s. Keep fixes in the house style; no new dependencies.
+4. **Fix** every `major`, then the cheapest `minor`s. Measure again after the last fix; never report a check result from before an edit. Keep fixes in the house style; no new dependencies.
 5. **Stop early** when a round finds no `major` and the brief-fit line is `ok`. Otherwise start the next round, until the round budget is used.
 
 ## After the last round

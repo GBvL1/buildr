@@ -265,6 +265,67 @@
     return out;
   }
 
+  // ---------- smoke: click every control once, report throws and no-ops ----------
+  root.buildrSmoke = async function buildrSmoke(opts) {
+    opts = opts || {};
+    const limit = opts.limit || 40;
+    const errors = [], dead = [];
+    let cur = null;
+    const fail = (m) => errors.push({ where: cur ? where(cur) : 'page', message: String(m).slice(0, 200) });
+    const onErr = (e) => fail(e.message || (e.error && e.error.message) || 'error');
+    const onRej = (e) => fail((e.reason && e.reason.message) || e.reason);
+    // shortcut: bubbling listener on window runs after the page's own handlers; it only stops the real submit
+    const onSubmit = (e) => { if (!e.defaultPrevented) e.preventDefault(); };
+    // downloads, file pickers, popups, printing, copying and scrolling change no DOM: count them as an effect
+    let effects = 0;
+    const undo = [];
+    const spy = (obj, name, run) => { if (!obj || typeof obj[name] !== 'function') return; const own = Object.prototype.hasOwnProperty.call(obj, name), orig = obj[name]; obj[name] = function () { effects++; return run ? run.call(this, orig, arguments) : undefined; }; undo.push(() => { if (own) obj[name] = orig; else delete obj[name]; }); };
+    spy(HTMLAnchorElement.prototype, 'click', function (orig, a) { return this.hasAttribute('download') || !this.isConnected ? undefined : orig.apply(this, a); });
+    spy(HTMLInputElement.prototype, 'click', function (orig, a) { if (this.type !== 'file') { effects--; return orig.apply(this, a); } });
+    spy(Element.prototype, 'scrollIntoView'); spy(window, 'scrollTo'); spy(window, 'open'); spy(window, 'print');
+    spy(navigator.clipboard, 'writeText', () => Promise.resolve());
+    const ce = console.error;
+    console.error = function () { fail([].join.call(arguments, ' ')); return ce.apply(console, arguments); };
+    const stubs = { confirm: window.confirm, alert: window.alert, prompt: window.prompt };
+    window.confirm = () => true; window.alert = () => {}; window.prompt = () => 'test';
+    addEventListener('error', onErr); addEventListener('unhandledrejection', onRej); addEventListener('submit', onSubmit);
+    const print = () => { // cheap fingerprint of everything a click could plausibly change
+      const h = document.body.innerHTML;
+      let hash = 5381;
+      for (let i = 0; i < h.length; i++) hash = ((hash << 5) + hash + h.charCodeAt(i)) | 0;
+      let ls = ''; try { ls = JSON.stringify(localStorage); } catch (e) { /* storage blocked */ }
+      const a = document.activeElement;
+      return [h.length, hash, ls, location.hash, a && a !== document.body ? where(a) : ''].join('|');
+    };
+    try {
+      // re-query every round: apps that re-render replace the nodes, so a one-time list goes stale
+      const sel = 'button, [role="button"], input[type="button"], input[type="submit"], a[href^="#"]';
+      const done = new Set();
+      const key = (e) => e.tagName + '|' + (snippet(e) || where(e)); // by label, not position/class: same-label buttons (Remove x7) count once, active-state class flips don't re-click
+      for (let n = 0; n < limit; n++) {
+        const el = [...document.querySelectorAll(sel)].find((e) => !e.disabled && e.getAttribute('aria-disabled') !== 'true' &&
+          !e.matches('[aria-pressed="true"], [aria-selected="true"], [aria-current], .active, .selected') && // already on: clicking changes nothing by design
+          !e.closest('dialog:not([open])') && visible(e) && !done.has(key(e)));
+        if (!el) break;
+        done.add(key(el));
+        const frag = el.tagName === 'A' && el.getAttribute('href').slice(1);
+        if (frag && document.getElementById(frag)) continue;
+        cur = el;
+        const before = print(), e0 = effects, y = scrollY;
+        el.click();
+        await new Promise((r) => setTimeout(r, 50)); // lets async handlers, rAF and microtasks settle
+        if (print() === before && effects === e0 && scrollY === y) dead.push({ where: where(el), text: snippet(el) });
+      }
+    } finally {
+      cur = null;
+      removeEventListener('error', onErr); removeEventListener('unhandledrejection', onRej); removeEventListener('submit', onSubmit);
+      console.error = ce;
+      undo.forEach((f) => f());
+      Object.assign(window, stubs);
+    }
+    return { errors, dead };
+  };
+
   root.buildrChecks = function buildrChecks(opts) {
     opts = opts || {};
     const limit = opts.limit || 50;

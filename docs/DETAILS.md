@@ -33,6 +33,10 @@ Steering (`../skills/buildr/references/control.md`): "skip motion", "use minimal
 
 Directions: build, redesign, flow and brand can render 2-3 HTML boards side by side (`../skills/buildr/references/directions.md`). 3 at max, 2 at standard with check-ins or co-pilot, none at quick or at standard when hands-off.
 
+**Working builds** (`../skills/buildr/references/function.md`): add, edit, remove, validated forms, data saved on the device with export/import; no dead buttons.
+
+**Feel like this** (`../skills/buildr/references/reference.md`): from a URL (`sh skills/buildr/scripts/feel.sh <url>` measures colours, fonts, spacing, shapes and motion; needs Chrome, and Node 22+ for measurements) or an image. Feeling only unless you ask for a close match.
+
 **Checks** (`../skills/buildr/scripts/checks.js`, no dependencies)
 - Measures contrast, touch targets (44px at 480px wide or less, 24px above), horizontal overflow, clipped text, missing alt text and unnamed controls.
 - Local page, desktop and phone, with screenshots: `sh skills/buildr/scripts/check-page.sh page.html` (needs Chrome).

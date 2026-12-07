@@ -42,6 +42,8 @@ Then say what happens next and start. The guided start replaces the brief: ask n
 
 > Look at your page (impeccable) → two styles to pick from → build → check. I'll stop at the style pick and at the end. Roughly 5–10 minutes. Say "skip" or "swap" anything.
 
+> Capture the feel of linear.app (feeling only, not a copy) → build your bakery site working → try it → check. I'll show you the feel card before building. Say "closer" to follow it more tightly.
+
 **While working**: one short line per stage ("Building it now", "Checking that text is easy to read").
 
 **When asking**: one decision at a time, choices described by what they will see, with a recommendation.

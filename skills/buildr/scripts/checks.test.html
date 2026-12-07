@@ -41,6 +41,10 @@
   <button id="n-btn" data-expect="names" style="width:48px;height:48px"><svg width="16" height="16"></svg></button>
   <button id="n-btn-ok" aria-label="Close" style="width:48px;height:48px"><svg width="16" height="16"></svg></button>
 
+  <!-- smoke: s-error throws on click, s-dead does nothing -->
+  <button id="s-error" data-expect="smoke-error" onclick="undefinedFn()" style="width:48px;height:48px">Boom</button>
+  <button id="s-dead" data-expect="smoke-dead" style="width:48px;height:48px">Dead</button>
+
   <!-- overflow -->
   <div class="row clip" id="o-clip" data-expect="overflow">This text is cut off without an ellipsis</div>
   <div class="row ellipsis" id="o-ellipsis">This text is truncated on purpose</div>
@@ -50,18 +54,25 @@
 
 <script src="checks.js"></script>
 <script>
-  // Compares buildrChecks() output with data-expect markers. Returns {pass, missing[], unexpected[]}.
-  function buildrChecksSelfTest() {
+  // Compares buildrChecks() output with data-expect markers. Returns {pass, missing[], unexpected[], smoke}.
+  // Smoke runs last (it clicks things). Other buttons here have no handlers, so they are dead too: only
+  // s-error must be in errors, s-dead must be in dead, and nothing else may throw.
+  async function buildrChecksSelfTest() {
     const r = buildrChecks({ minTarget: 24 });
     const hits = [];
     for (const k of ['contrast', 'targets', 'names', 'overflow']) for (const f of r[k]) if (f.where) hits.push([k, f.where]);
     const idOf = (w) => (w.match(/#([\w-]+)/) || [])[1];
     const got = new Set(hits.map(([k, w]) => k + ':' + idOf(w)));
-    const want = new Set([...document.querySelectorAll('[data-expect]')].map((e) => e.dataset.expect + ':' + e.id));
+    const want = new Set([...document.querySelectorAll('[data-expect]:not([data-expect^="smoke"])')].map((e) => e.dataset.expect + ':' + e.id));
     const missing = [...want].filter((x) => !got.has(x));
     const unexpected = [...got].filter((x) => !want.has(x));
     const pageScroll = r.overflow.some((o) => o.kind === 'page-scrolls-x');
-    return { pass: !missing.length && !unexpected.length && pageScroll && r.contrastSkipped >= 1, missing, unexpected, pageScroll, skipped: r.contrastSkipped };
+    const s = await buildrSmoke();
+    const smoke = {
+      errorIds: s.errors.map((e) => idOf(e.where)), deadIds: s.dead.map((e) => idOf(e.where)),
+    };
+    smoke.pass = smoke.errorIds.length === 1 && smoke.errorIds[0] === 's-error' && smoke.deadIds.includes('s-dead');
+    return { pass: !missing.length && !unexpected.length && pageScroll && r.contrastSkipped >= 1 && smoke.pass, missing, unexpected, pageScroll, skipped: r.contrastSkipped, smoke };
   }
 </script>
 </body>
