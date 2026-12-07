@@ -104,7 +104,6 @@
     "expected_mode": "polish",
     "expected_platform": "web-react-next",
     "must_include_skills": [
-      "emil-design-eng",
       "impeccable"
     ],
     "must_not": [
@@ -528,7 +527,8 @@
       "impeccable"
     ],
     "must_not": [
-      "guided start menu"
+      "guided start menu",
+      "animate"
     ]
   },
   {
@@ -645,6 +645,63 @@
     ],
     "must_not": [
       "rebuild from memory"
+    ]
+  },
+  {
+    "id": "polish-stagger-list",
+    "prompt": "animate the task list so new items stagger in and removed ones close the gap",
+    "project_hint": "Vite React + Tailwind, DESIGN.md exists",
+    "expected_mode": "polish",
+    "expected_platform": "web-react",
+    "must_include_skills": [
+      "emil-design-eng",
+      "choreograph",
+      "animation-performance"
+    ],
+    "must_not": [
+      "new taste skill"
+    ]
+  },
+  {
+    "id": "polish-too-much-motion",
+    "prompt": "the app feels slow, there's way too much animation",
+    "project_hint": "Next.js + Tailwind + Framer Motion",
+    "expected_mode": "polish",
+    "expected_platform": "web-react-next",
+    "must_include_skills": [
+      "remove-animations"
+    ],
+    "must_not": [
+      "animate",
+      "choreograph"
+    ]
+  },
+  {
+    "id": "polish-expo-sheet",
+    "prompt": "make the bottom sheet feel nicer to drag",
+    "project_hint": "Expo + React Native app",
+    "expected_mode": "polish",
+    "expected_platform": "rn",
+    "must_include_skills": [
+      "animate-expo"
+    ],
+    "must_not": [
+      "animate",
+      "gestures"
+    ]
+  },
+  {
+    "id": "audit-motion",
+    "prompt": "audit the animations on the dashboard",
+    "project_hint": "Next.js + Tailwind + Framer Motion",
+    "expected_mode": "audit",
+    "expected_platform": "web-react-next",
+    "must_include_skills": [
+      "design-motion-principles"
+    ],
+    "must_not": [
+      "edits files",
+      "review-animations"
     ]
   }
 ]

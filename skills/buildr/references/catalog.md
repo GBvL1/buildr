@@ -5,7 +5,7 @@ Pick the first installed skill per role in the order below. When a better recomm
 
 ## Roles
 
-Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, copy, a11y, checks, critique, review, dataviz, brand, tokens, research, platform:<web|ios|android|flutter|rn|desktop|tui>`.
+Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, motion-find, motion-build, motion-trim, motion-review, motion-perf, edge-cases, copy, a11y, checks, critique, review, dataviz, brand, tokens, research, platform:<web|ios|android|flutter|rn|desktop|tui>`.
 
 ## Core (routed today)
 
@@ -17,6 +17,19 @@ Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, co
 | redesign-existing-projects | critique | web | review-loop.md rubric |
 | emil-design-eng | motion, polish | all | keep motion minimal |
 | design-motion-principles | motion, critique | all | keep motion minimal |
+| find-animation-opportunities | motion-find: where motion is missing (read-only), when the request names no element | web | design-motion-principles |
+| animate | motion-build: writes one animation or transition | web | emil-design-eng |
+| choreograph | motion-build when several elements move together (stagger, hero entrance, view swap, multi-step) | web | animate |
+| gestures | motion-build: drag, swipe, sheets, swipe-to-dismiss, hold-to-confirm | web | apple-design |
+| apple-design | motion-build for spring/physical motion, drag/sheet feel, materials (never replaces ui-ux-pro-max for ux-rules) | all | emil-design-eng |
+| animate-expo | motion-build, gestures | React Native / Expo | read animate for direction |
+| remove-animations | motion-trim: "too much animation", "feels slow"; only subtracts | all | trim by hand with emil-design-eng |
+| review-animations | motion-review, critique. User-run only (`disable-model-invocation`): buildr cannot call it, so it says `Run /review-animations for a stricter motion review` once | all | design-motion-principles |
+| improve-animations | motion-review: whole-codebase motion plan (read-only) | all | design-motion-principles |
+| animation-performance | motion-perf: jank, dropped frames, which property to animate | web | composite-only properties (transform, opacity) |
+| ask-sonner | components: toasts, only when the project uses Sonner | React | skip |
+| break-ui | edge-cases: worst-case data behind a toggle | all | `references/states.md` |
+| fix-layout-shift | checks: content that jumps on load or update | web | skip |
 | mcp__21st__search / get_component | components | web/React | write it |
 | vercel:shadcn | components | React + Tailwind | write it |
 | agent-skills:frontend-ui-engineering | build (fallback) | web | write it |
@@ -66,5 +79,6 @@ If the session lists a skill not in this catalog whose name or description match
 - One taste skill max, and on native platforms read it for direction only (see platforms.md).
 - Audit mode stacks the critique skills and merges the findings into one ranked list.
 - Effort quick: only the first skill per role; skip optional roles (mockup, motion, research).
+- Motion skills each have a narrow role, so one step may use several (e.g. animate + animation-performance); never two motion-build skills on the same element.
 - Effort max: also use the recommended checks (DevTools, Playwright, hig-doctor) if installed.
 - A missing skill means its fallback from the tables, said in one line; never install anything yourself.

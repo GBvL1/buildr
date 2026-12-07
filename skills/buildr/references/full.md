@@ -36,7 +36,7 @@ Load a skill only if it will change the result: a one-screen job does not need t
 
 ## 3. Direction
 
-DESIGN.md already has a style → use it, skip this.
+DESIGN.md already has a style → follow DESIGN.md and skip this: load **no** taste skill, not even the one matching that style.
 A reference to resemble → `references/reference.md`: its feel card is the direction; no taste pick (max effort: directions are 2–3 readings of the card).
 Otherwise start from `references/look.md` (directions: one starting point each), then the dials decide (`references/dials.md`):
 - **Directions** (`references/directions.md`): render 2–3 real HTML boards with this product's content, show them side by side; the user picks or mixes (hands-off: buildr picks and says why).
@@ -61,7 +61,7 @@ An MCP not connected → one line, continue.
 
 ## 5. Motion
 
-Only where it helps: design-motion-principles for what to animate, emil-design-eng for how it should feel. Respect reduced motion on every platform. Quick effort: skip unless asked.
+Only where it helps: design-motion-principles for what to animate, emil-design-eng for how it should feel, then write it with the motion-build skill that fits (`catalog.md`): animate for one element, choreograph when several move together, gestures for drag/swipe/sheets, animate-expo on Expo. Redesign with existing motion: design-motion-principles critique first, remove-animations for what has no purpose. Anything animated → animation-performance before the gate. Respect reduced motion on every platform. Quick effort: skip unless asked.
 
 ## 6. Gate before saying done (all modes except audit)
 
@@ -69,7 +69,7 @@ Quick effort: steps 1, 4 (one round), 5 (if the involvement dial pauses there) a
 
 1. **ponytail:ponytail-review** on the change.
 2. **Accessibility** skill on what changed.
-3. **Works and states**: run the checks and use test (`references/function.md` §6), then `references/states.md` for each changed screen.
+3. **Works and states**: run the checks and use test (`references/function.md` §6), then `references/states.md` for each changed screen. Max effort or "stress test": break-ui on lists and cards; fix-layout-shift on pages that load data, fonts or images.
 4. **Review loop**: `references/review-loop.md` — screenshots, `scripts/checks.js` measurements, critique, fix; rounds from the effort dial.
 5. **Check-in** (check-ins, co-pilot): final screenshots + issues left, wait for OK.
 6. **DESIGN.md**, if there is one (component and polish don't create it): tokens if changed; one decision-log line per real decision.

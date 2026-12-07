@@ -20,12 +20,12 @@ Detect the platform from project files (not from the request alone), and state i
 
 ## Web-only skills on other platforms
 
-Web-only: `mcp__21st__*`, vercel:shadcn, design-taste-frontend, high-end-visual-design, minimalist-ui, industrial-brutalist-ui, gpt-taste, imagegen-frontend-web, image-to-code, vercel:react-best-practices, vercel:nextjs, web-design-guidelines.
+Web-only: `mcp__21st__*`, animate, choreograph, gestures, find-animation-opportunities, animation-performance, fix-layout-shift (React Native/Expo: animate-expo instead), vercel:shadcn, design-taste-frontend, high-end-visual-design, minimalist-ui, industrial-brutalist-ui, gpt-taste, imagegen-frontend-web, image-to-code, vercel:react-best-practices, vercel:nextjs, web-design-guidelines.
 
 On native platforms:
 - Skip them as code sources. Never paste web code into a native app.
 - You may read a taste skill for direction only (spacing, hierarchy, restraint) and translate it into the platform's components.
-- Platform-agnostic skills still apply: ui-ux-pro-max, impeccable, emil-design-eng, design-motion-principles, design:accessibility-review, design:ux-copy, ponytail:ponytail-review, dataviz, brandkit, design-system, imagegen-frontend-mobile.
+- Platform-agnostic skills still apply: ui-ux-pro-max, impeccable, emil-design-eng, design-motion-principles, apple-design, remove-animations, break-ui, design:accessibility-review, design:ux-copy, ponytail:ponytail-review, dataviz, brandkit, design-system, imagegen-frontend-mobile.
 - Tauri/Electron: the web front end is web, so web skills apply there.
 
 ### Component sourcing order (native)
