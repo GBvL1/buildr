@@ -41,6 +41,8 @@ When the items are physical things (clothes, plants, books, recipes), let people
 
 Mark these so the use test can drive the page (web only):
 
+Only for a list of items the user manages. A sign-up, booking or contact form gets none (the test would fail it for having no list).
+
 | Attribute | On |
 |---|---|
 | `data-buildr="add"` | the control that opens the add form (omit if the form is always visible) |

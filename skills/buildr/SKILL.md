@@ -33,6 +33,10 @@ Steering ("skip motion", "just check it", `--plan` = change nothing, "always use
 
 URL, screenshot or "like X" → before any build, on every path: capture it and write the feel card (`references/reference.md`), send plan + card ending `OK to build? Or say what to change: warmer, calmer, denser, closer…`, and **end your turn**, no project file written. After their answer, build on the matching path, then check each `Leaving behind:` item against your screenshot. "just do it" or `--hands-off` → show the card and carry on.
 
+## A new look
+
+New page or app and nothing says how it should look (no `DESIGN.md`, reference or named style) → `references/look.md` first, on small jobs and full runs.
+
 ## Follow-up
 
 1. Plan line. 2. `sh <skill>/scripts/snapshot.sh save <every file you will touch or create>`. 3. Change only that; keep the look and the saved data's shape (or migrate it). 4. **Check** (below). 5. Reply, ending `Say "undo" to put it back.`

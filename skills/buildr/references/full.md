@@ -38,7 +38,7 @@ Load a skill only if it will change the result: a one-screen job does not need t
 
 DESIGN.md already has a style → use it, skip this.
 A reference to resemble → `references/reference.md`: its feel card is the direction; no taste pick (max effort: directions are 2–3 readings of the card).
-Otherwise the dials decide (`references/dials.md`):
+Otherwise start from `references/look.md` (directions: one starting point each), then the dials decide (`references/dials.md`):
 - **Directions** (`references/directions.md`): render 2–3 real HTML boards with this product's content, show them side by side; the user picks or mixes (hands-off: buildr picks and says why).
 - **No directions** (quick, or hands-off at standard): pick exactly one taste skill:
 
