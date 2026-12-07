@@ -25,6 +25,7 @@ Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, co
 | design:accessibility-review | a11y | all | review-loop.md rubric |
 | design:ux-copy | copy | all | write it |
 | design:user-research, product-management:write-spec | research | all | skip |
+| 21st:21st-ui-reference | research (look at real interfaces before a new look or layout; full runs) | web | `mcp__21st__search` thumbnails. Search words describe the screen only, never the user's name or project details |
 | dataviz | dataviz | all | write it |
 | brandkit | brand (visuals) | all | skip |
 | design-system | tokens | all | write tokens by hand |
