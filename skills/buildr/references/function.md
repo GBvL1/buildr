@@ -26,6 +26,7 @@ Default: on the device, no account, no server.
 - Native: the platform's simple store (UserDefaults or a JSON file, DataStore or Room, a JSON file next to the app, a local SQLite already in the stack).
 - A real backend (accounts, sharing, many devices, payments) only when the request needs it: say what it adds and ask. Hands-off: build it local and say what a backend would add.
 - Never put keys or secrets in the page.
+- **Forms that must reach the owner** (sign-up, booking, contact, order): saving in the visitor's browser delivers nothing. Say so up front (SKILL.md rule 6). Until they pick a server or form service, the form shows an honest "not connected yet" note, with one clearly marked place to plug it in.
 
 ## 4. Photos
 

@@ -273,7 +273,7 @@
     let cur = null;
     const fail = (m) => errors.push({ where: cur ? where(cur) : 'page', message: String(m).slice(0, 200) });
     const onErr = (e) => fail(e.message || (e.error && e.error.message) || 'error');
-    const onRej = (e) => fail((e.reason && e.reason.message) || e.reason);
+    const onRej = (e) => { const m = (e.reason && e.reason.message) || e.reason; if (!String(m).includes('buildr-test:')) fail(m); };
     // shortcut: bubbling listener on window runs after the page's own handlers; it only stops the real submit
     const onSubmit = (e) => { if (!e.defaultPrevented) e.preventDefault(); };
     // downloads, file pickers, popups, printing, copying and scrolling change no DOM: count them as an effect
@@ -284,8 +284,11 @@
     spy(HTMLInputElement.prototype, 'click', function (orig, a) { if (this.type !== 'file') { effects--; return orig.apply(this, a); } });
     spy(Element.prototype, 'scrollIntoView'); spy(window, 'scrollTo'); spy(window, 'open'); spy(window, 'print');
     spy(navigator.clipboard, 'writeText', () => Promise.resolve());
+    // never let a test click reach a server (a connected form, a real delete)
+    spy(window, 'fetch', () => Promise.reject(new Error('buildr-test: network blocked')));
+    spy(XMLHttpRequest.prototype, 'send'); spy(navigator, 'sendBeacon', () => true); spy(HTMLFormElement.prototype, 'submit');
     const ce = console.error;
-    console.error = function () { fail([].join.call(arguments, ' ')); return ce.apply(console, arguments); };
+    console.error = function () { const m = [].join.call(arguments, ' '); if (!m.includes('buildr-test:')) fail(m); return ce.apply(console, arguments); };
     const stubs = { confirm: window.confirm, alert: window.alert, prompt: window.prompt };
     window.confirm = () => true; window.alert = () => {}; window.prompt = () => 'test';
     addEventListener('error', onErr); addEventListener('unhandledrejection', onRej); addEventListener('submit', onSubmit);

@@ -138,6 +138,9 @@ try {
 
   await send('Page.enable');
   await send('Runtime.enable');
+  // never let the test reach a server: file:// still loads, http(s) does not
+  await send('Network.enable');
+  await send('Network.setBlockedURLs', { urls: ['http://*', 'https://*', 'ws://*', 'wss://*'] });
   await load('Page.navigate', { url });
 
   const stamp = Date.now().toString(36);

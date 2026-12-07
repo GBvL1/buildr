@@ -48,6 +48,6 @@ Close match: follow layout and proportions as asked; still never copy their logo
 
 ## 5. Record and reply
 
-- DESIGN.md (when the run writes one): the card under the direction, with the reference and how close. The card replaces the taste pick in §3; at max effort, directions are 2–3 readings of the same card.
+- DESIGN.md (when the run writes one): the card under the direction, with the reference and how close. The card replaces the taste pick; at max effort, directions are 2–3 readings of the same card.
 - **Copy check before saying done** (every path, light path too): take each `Leaving behind:` item in turn and look for it in your screenshot (a renamed version counts: their ID codes with your letters is still their ID codes). Then look at your screenshot next to the reference. Would a stranger say "that's their page with other words"? Any signature move present, or the same arrangement top to bottom → major: change the structure, not just colours. Also check it still feels like the card.
 - Reply: the card, then one line each: **taken** and **not taken**.

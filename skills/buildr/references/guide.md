@@ -6,7 +6,7 @@ Assume the user knows Claude but may not know design words. They never need mode
 
 - Show the plan in readable words with the skill in brackets: `Critique what's there (impeccable) → 2 styles to pick from → build (impeccable) → check`.
 - Say what a design term means the first time, in a few words, instead of avoiding it.
-- Technical detail (modes, dials, measurements, the full block in SKILL.md) when the request uses a `--flag` or a mode name, or they ask.
+- Technical detail (modes, dials, measurements, the technical block in full.md) when the request uses a `--flag` or a mode name, or they ask.
 
 ## Guided start (only when `/buildr` has no request at all, or just "help")
 

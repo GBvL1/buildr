@@ -26,7 +26,7 @@ No brief and no gate beyond what the row lists.
 
 ## Change and undo
 
-After a build, plain follow-ups edit it in place (SKILL.md "Changing something already built"). `snapshot.sh list` shows what can be undone; snapshots live in `.buildr/history/` and never touch git.
+After a build, plain follow-ups edit it in place (SKILL.md "Follow-up"). `snapshot.sh list` shows what can be undone; snapshots live in `.buildr/history/` and never touch git.
 
 ## Plan only (`--plan`, "what would you do?", "don't change anything yet")
 
