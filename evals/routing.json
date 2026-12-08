@@ -451,7 +451,7 @@
     ],
     "must_not": [
       "any question",
-      "skill names in the message to the user",
+      "modes, dials or flags in the message to the user",
       "directions boards"
     ]
   },
