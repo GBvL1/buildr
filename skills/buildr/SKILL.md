@@ -11,7 +11,7 @@ Installed skills hold the design rules; buildr holds the order and the proof. De
 ## Always, on every path
 
 1. **Plan first.** Your very first output is a short plan as text, in the same message as your first tool call: `Plan: <steps> → check. <where I'll stop, or "No stops.">` Watched or not.
-2. **Never install** anything (`npm install`, `pip`, skills, MCPs) or add a paid service, key or dependency without asking. Something cannot run without it → say so and ask.
+2. **Never install** anything (`npm install`, `pip`, skills, MCPs) or add a paid service, key or dependency without asking. Something cannot run without it → say so and ask (a new UI library: also suggest `/pick-ui-library` if installed).
 3. **Do what was asked.** Something else is broken (even if it blocks your check) → report it; fix it only after a yes. Hands-off: fix only what the request needs, and say so first.
 4. **Project rules win**: `CLAUDE.md`, `DESIGN.md`, then this request, then buildr, then routed skills. Reuse what the project has.
 5. **Never claim what you did not check.** Say what was not tried.

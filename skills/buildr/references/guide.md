@@ -48,7 +48,7 @@ Then say what happens next and start. The guided start replaces the brief: ask n
 
 **When asking**: one decision at a time, choices described by what they will see, with a recommendation.
 
-**When done**: what changed · how to see it (the exact file or address) · anything that still needs them (made-up text, a form that doesn't send yet) · one suggested next sentence to type. Findings in everyday words: "some grey text is hard to read", not "contrast 2.8:1".
+**When done**: what changed · how to see it (the exact file or address) · anything that still needs them (made-up text, a form that doesn't send yet) · one suggested next sentence to type (after two or more design corrections, that can be `/learn-taste` if installed). Findings in everyday words: "some grey text is hard to read", not "contrast 2.8:1".
 
 A missing helpful extra, in plain words with its one command: "There's a free add-on that would let me double-check accessibility. To add it, run: …"
 

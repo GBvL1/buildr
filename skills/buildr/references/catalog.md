@@ -24,7 +24,6 @@ Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, mo
 | apple-design | motion-build for spring/physical motion, drag/sheet feel, materials (never replaces ui-ux-pro-max for ux-rules) | all | emil-design-eng |
 | animate-expo | motion-build, gestures | React Native / Expo | read animate for direction |
 | remove-animations | motion-trim: "too much animation", "feels slow"; only subtracts | all | trim by hand with emil-design-eng |
-| review-animations | motion-review, critique. User-run only (`disable-model-invocation`): buildr cannot call it, so it says `Run /review-animations for a stricter motion review` once | all | design-motion-principles |
 | improve-animations | motion-review: whole-codebase motion plan (read-only) | all | design-motion-principles |
 | animation-performance | motion-perf: jank, dropped frames, which property to animate | web | composite-only properties (transform, opacity) |
 | ask-sonner | components: toasts, only when the project uses Sonner | React | skip |
@@ -48,6 +47,18 @@ Role tags: `brief, style, ux-rules, taste, mockup, components, build, motion, mo
 | ponytail:ponytail-review | review | all | review-loop.md rubric |
 | full-output-enforcement | long output | all | skip |
 | find-skills | discover more skills | all | skip |
+
+## User-run skills (installed, but only the user can start them)
+
+These set `disable-model-invocation`, so the Skill tool refuses them. Never call them, and never read their files to get around it. When the moment below comes, say one line: `Run /<name> to <what it adds>`. At most one such line per run, and it counts toward the two `Tip:` lines.
+
+| Skill | When to suggest | Line |
+|---|---|---|
+| review-animations | audit or redesign where motion is in scope | `Run /review-animations for a stricter motion review` |
+| pick-ui-library | the build needs a library the project doesn't have (toasts, drawers, command menu, charts, drag and drop…), when asking before adding it (SKILL.md rule 2) | `Run /pick-ui-library to choose which one` |
+| prototype | component mode, and the user wants to compare versions of that one element ("show me options for the card") | `Run /prototype to flip between versions live` |
+| learn-taste | the run ends after two or more design corrections from the user ("warmer", "less padding"…) | `Run /learn-taste to save these corrections as rules` |
+| ask-emil | the user asks which motion or design-engineering skill fits; buildr already routes, so only then | `Run /ask-emil to pick a skill` |
 
 ## Recommended extras (not assumed installed)
 
